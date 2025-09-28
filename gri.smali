@@ -1,0 +1,92 @@
+.class public Lgri;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Ljava/lang/Runnable;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lgrf;->h(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;D)V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1
+    name = null
+.end annotation
+
+
+# instance fields
+.field public final synthetic a:Ljava/lang/String;
+
+.field public final synthetic b:Ljava/lang/String;
+
+.field public final synthetic c:D
+
+.field public final synthetic d:Lgrf;
+
+.field public final synthetic e:Ljava/lang/String;
+
+
+# direct methods
+.method public constructor <init>(Lgrf;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;D)V
+    .registers 7
+
+    .line 1
+    iput-object p1, p0, Lgri;->d:Lgrf;
+
+    iput-object p2, p0, Lgri;->e:Ljava/lang/String;
+
+    iput-object p3, p0, Lgri;->a:Ljava/lang/String;
+
+    iput-object p4, p0, Lgri;->b:Ljava/lang/String;
+
+    iput-wide p5, p0, Lgri;->c:D
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public run()V
+    .registers 8
+
+    .line 1
+    :try_start_0
+    sget-object v0, Lfww;->p:Llz2;
+
+    iget-object v1, p0, Lgri;->e:Ljava/lang/String;
+
+    iget-object v2, p0, Lgri;->a:Ljava/lang/String;
+
+    iget-object v3, p0, Lgri;->b:Ljava/lang/String;
+
+    iget-wide v4, p0, Lgri;->c:D
+
+    iget-object v6, p0, Lgri;->d:Lgrf;
+
+    invoke-static {v6}, Lgrf;->b(Lgrf;)Ljava/util/Map;
+
+    move-result-object v6
+
+    invoke-interface/range {v0 .. v6}, Llz2;->af(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;DLjava/util/Map;)V
+    :try_end_13
+    .catchall {:try_start_0 .. :try_end_13} :catchall_14
+
+    goto :goto_1b
+
+    :catchall_14
+    move-exception v0
+
+    const/4 v1, 0x0
+
+    const-string v2, "APTrack"
+
+    .line 2
+    invoke-static {v2, v1, v0}, Luk9;->d(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Throwable;)V
+
+    :goto_1b
+    return-void
+.end method

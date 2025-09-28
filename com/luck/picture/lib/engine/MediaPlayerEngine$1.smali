@@ -1,0 +1,81 @@
+.class Lcom/luck/picture/lib/engine/MediaPlayerEngine$1;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Landroid/media/MediaPlayer$OnPreparedListener;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/luck/picture/lib/engine/MediaPlayerEngine;->onPlayerAttachedToWindow(Lcom/luck/picture/lib/widget/MediaPlayerView;)V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1
+    name = null
+.end annotation
+
+
+# instance fields
+.field public final synthetic this$0:Lcom/luck/picture/lib/engine/MediaPlayerEngine;
+
+
+# direct methods
+.method public constructor <init>(Lcom/luck/picture/lib/engine/MediaPlayerEngine;)V
+    .registers 2
+
+    .line 1
+    iput-object p1, p0, Lcom/luck/picture/lib/engine/MediaPlayerEngine$1;->this$0:Lcom/luck/picture/lib/engine/MediaPlayerEngine;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public onPrepared(Landroid/media/MediaPlayer;)V
+    .registers 3
+
+    .line 1
+    invoke-virtual {p1}, Landroid/media/MediaPlayer;->start()V
+
+    const/4 p1, 0x0
+
+    .line 2
+    :goto_4
+    iget-object v0, p0, Lcom/luck/picture/lib/engine/MediaPlayerEngine$1;->this$0:Lcom/luck/picture/lib/engine/MediaPlayerEngine;
+
+    invoke-static {v0}, Lcom/luck/picture/lib/engine/MediaPlayerEngine;->access$000(Lcom/luck/picture/lib/engine/MediaPlayerEngine;)Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/util/concurrent/CopyOnWriteArrayList;->size()I
+
+    move-result v0
+
+    if-ge p1, v0, :cond_22
+
+    .line 3
+    iget-object v0, p0, Lcom/luck/picture/lib/engine/MediaPlayerEngine$1;->this$0:Lcom/luck/picture/lib/engine/MediaPlayerEngine;
+
+    invoke-static {v0}, Lcom/luck/picture/lib/engine/MediaPlayerEngine;->access$000(Lcom/luck/picture/lib/engine/MediaPlayerEngine;)Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p1}, Ljava/util/concurrent/CopyOnWriteArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/luck/picture/lib/interfaces/OnPlayerListener;
+
+    .line 4
+    invoke-interface {v0}, Lcom/luck/picture/lib/interfaces/OnPlayerListener;->onPlayerReady()V
+
+    add-int/lit8 p1, p1, 0x1
+
+    goto :goto_4
+
+    :cond_22
+    return-void
+.end method

@@ -1,0 +1,108 @@
+.class public final Lcoil/util/c;
+.super Lng0;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcoil/util/a;->b(Landroidx/lifecycle/Lifecycle;Lkg0;)Ljava/lang/Object;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = null
+.end annotation
+
+.annotation runtime Lkotlin/Metadata;
+    bv = {
+        0x1,
+        0x0,
+        0x3
+    }
+    k = 0x3
+    mv = {
+        0x1,
+        0x4,
+        0x2
+    }
+    xi = 0x30
+.end annotation
+
+.annotation runtime Lkotlin/coroutines/jvm/internal/DebugMetadata;
+    c = "coil.util.-Lifecycles"
+    f = "Lifecycles.kt"
+    i = {
+        0x0,
+        0x0
+    }
+    l = {
+        0x2c
+    }
+    m = "observeStarted"
+    n = {
+        "$this$observeStarted",
+        "observer"
+    }
+    s = {
+        "L$0",
+        "L$1"
+    }
+.end annotation
+
+
+# instance fields
+.field public a:Ljava/lang/Object;
+
+.field public synthetic b:Ljava/lang/Object;
+
+.field public c:I
+
+.field public d:Ljava/lang/Object;
+
+
+# direct methods
+.method public constructor <init>(Lkg0;)V
+    .registers 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lkg0<",
+            "-",
+            "Lcoil/util/c;",
+            ">;)V"
+        }
+    .end annotation
+
+    invoke-direct {p0, p1}, Lng0;-><init>(Lkg0;)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+    .registers 3
+    .param p1    # Ljava/lang/Object;
+        .annotation build Lorg/jetbrains/annotations/NotNull;
+        .end annotation
+    .end param
+    .annotation build Lorg/jetbrains/annotations/Nullable;
+    .end annotation
+
+    iput-object p1, p0, Lcoil/util/c;->b:Ljava/lang/Object;
+
+    iget p1, p0, Lcoil/util/c;->c:I
+
+    const/high16 v0, -0x80000000
+
+    or-int/2addr p1, v0
+
+    iput p1, p0, Lcoil/util/c;->c:I
+
+    const/4 p1, 0x0
+
+    invoke-static {p1, p0}, Lcoil/util/a;->b(Landroidx/lifecycle/Lifecycle;Lkg0;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    return-object p1
+.end method

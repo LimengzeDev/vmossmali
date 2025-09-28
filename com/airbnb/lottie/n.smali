@@ -1,0 +1,52 @@
+.class public Lcom/airbnb/lottie/n;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/airbnb/lottie/LottieDrawable$b;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/airbnb/lottie/LottieDrawable;->cw(F)V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1
+    name = null
+.end annotation
+
+
+# instance fields
+.field public final synthetic a:Lcom/airbnb/lottie/LottieDrawable;
+
+.field public final synthetic b:F
+
+
+# direct methods
+.method public constructor <init>(Lcom/airbnb/lottie/LottieDrawable;F)V
+    .registers 3
+
+    .line 1
+    iput-object p1, p0, Lcom/airbnb/lottie/n;->a:Lcom/airbnb/lottie/LottieDrawable;
+
+    iput p2, p0, Lcom/airbnb/lottie/n;->b:F
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public c(Lfz3;)V
+    .registers 3
+
+    .line 1
+    iget-object p1, p0, Lcom/airbnb/lottie/n;->a:Lcom/airbnb/lottie/LottieDrawable;
+
+    iget v0, p0, Lcom/airbnb/lottie/n;->b:F
+
+    invoke-virtual {p1, v0}, Lcom/airbnb/lottie/LottieDrawable;->cw(F)V
+
+    return-void
+.end method

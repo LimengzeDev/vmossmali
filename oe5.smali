@@ -1,0 +1,31 @@
+.class public final Loe5;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation runtime Lcom/oracle/svm/core/annotate/TargetClass;
+    className = "io.netty.util.internal.PlatformDependent"
+.end annotation
+
+
+# static fields
+.field public static a:J
+    .annotation runtime Lcom/oracle/svm/core/annotate/Alias;
+    .end annotation
+
+    .annotation runtime Lcom/oracle/svm/core/annotate/RecomputeFieldValue;
+        declClass = [B
+        kind = .enum Lcom/oracle/svm/core/annotate/RecomputeFieldValue$Kind;->ArrayBaseOffset:Lcom/oracle/svm/core/annotate/RecomputeFieldValue$Kind;
+    .end annotation
+.end field
+
+
+# direct methods
+.method private constructor <init>()V
+    .registers 1
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method

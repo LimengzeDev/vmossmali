@@ -1,0 +1,163 @@
+.class public final Lio/netty/channel/a;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Ljava/security/PrivilegedExceptionAction;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lio/netty/channel/ChannelHandlerMask;->x(Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Class;)Z
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x9
+    name = null
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Ljava/lang/Object;",
+        "Ljava/security/PrivilegedExceptionAction<",
+        "Ljava/lang/Boolean;",
+        ">;"
+    }
+.end annotation
+
+
+# instance fields
+.field public final synthetic a:Ljava/lang/String;
+
+.field public final synthetic b:[Ljava/lang/Class;
+
+.field public final synthetic c:Ljava/lang/Class;
+
+
+# direct methods
+.method public constructor <init>(Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Class;)V
+    .registers 4
+
+    .line 1
+    iput-object p1, p0, Lio/netty/channel/a;->c:Ljava/lang/Class;
+
+    iput-object p2, p0, Lio/netty/channel/a;->a:Ljava/lang/String;
+
+    iput-object p3, p0, Lio/netty/channel/a;->b:[Ljava/lang/Class;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public d()Ljava/lang/Boolean;
+    .registers 7
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Exception;
+        }
+    .end annotation
+
+    const/4 v0, 0x1
+
+    const/4 v1, 0x0
+
+    .line 1
+    :try_start_2
+    iget-object v2, p0, Lio/netty/channel/a;->c:Ljava/lang/Class;
+
+    iget-object v3, p0, Lio/netty/channel/a;->a:Ljava/lang/String;
+
+    iget-object v4, p0, Lio/netty/channel/a;->b:[Ljava/lang/Class;
+
+    invoke-virtual {v2, v3, v4}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v2
+    :try_end_c
+    .catch Ljava/lang/NoSuchMethodException; {:try_start_2 .. :try_end_c} :catch_1d
+
+    if-eqz v2, :cond_17
+
+    .line 2
+    const-class v3, Lio/netty/channel/ChannelHandlerMask$Skip;
+
+    invoke-virtual {v2, v3}, Ljava/lang/reflect/Method;->isAnnotationPresent(Ljava/lang/Class;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_17
+
+    goto :goto_18
+
+    :cond_17
+    const/4 v0, 0x0
+
+    :goto_18
+    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v0
+
+    return-object v0
+
+    :catch_1d
+    move-exception v2
+
+    .line 3
+    invoke-static {}, Lio/netty/channel/ChannelHandlerMask;->aa()Lh93;
+
+    move-result-object v3
+
+    invoke-interface {v3}, Lh93;->b()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_3f
+
+    .line 4
+    invoke-static {}, Lio/netty/channel/ChannelHandlerMask;->aa()Lh93;
+
+    move-result-object v3
+
+    const/4 v4, 0x3
+
+    new-array v4, v4, [Ljava/lang/Object;
+
+    iget-object v5, p0, Lio/netty/channel/a;->c:Ljava/lang/Class;
+
+    aput-object v5, v4, v1
+
+    iget-object v1, p0, Lio/netty/channel/a;->a:Ljava/lang/String;
+
+    aput-object v1, v4, v0
+
+    const/4 v0, 0x2
+
+    aput-object v2, v4, v0
+
+    const-string v0, "Class {} missing method {}, assume we can not skip execution"
+
+    invoke-interface {v3, v0, v4}, Lh93;->c(Ljava/lang/String;[Ljava/lang/Object;)V
+
+    .line 5
+    :cond_3f
+    sget-object v0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+
+    return-object v0
+.end method
+
+.method public bridge synthetic run()Ljava/lang/Object;
+    .registers 2
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Exception;
+        }
+    .end annotation
+
+    .line 1
+    invoke-virtual {p0}, Lio/netty/channel/a;->d()Ljava/lang/Boolean;
+
+    move-result-object v0
+
+    return-object v0
+.end method

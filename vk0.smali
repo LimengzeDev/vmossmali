@@ -1,0 +1,589 @@
+.class public Lvk0;
+.super Ljava/lang/Object;
+
+
+# static fields
+.field public static final a:I = -0x1
+
+
+# instance fields
+.field public final b:F
+
+.field public final c:F
+
+.field public d:Lmu4;
+
+.field public e:I
+
+.field public final f:Landroid/view/ScaleGestureDetector;
+
+.field public g:Landroid/view/VelocityTracker;
+
+.field public h:Z
+
+.field public i:I
+
+.field public j:F
+
+.field public k:F
+
+
+# direct methods
+.method public constructor <init>(Landroid/content/Context;Lmu4;)V
+    .registers 5
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x0,
+            0x0
+        }
+        names = {
+            "context",
+            "listener"
+        }
+    .end annotation
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    const/4 v0, -0x1
+
+    .line 2
+    iput v0, p0, Lvk0;->i:I
+
+    const/4 v0, 0x0
+
+    .line 3
+    iput v0, p0, Lvk0;->e:I
+
+    .line 4
+    invoke-static {p1}, Landroid/view/ViewConfiguration;->get(Landroid/content/Context;)Landroid/view/ViewConfiguration;
+
+    move-result-object v0
+
+    .line 5
+    invoke-virtual {v0}, Landroid/view/ViewConfiguration;->getScaledMinimumFlingVelocity()I
+
+    move-result v1
+
+    int-to-float v1, v1
+
+    iput v1, p0, Lvk0;->c:F
+
+    .line 6
+    invoke-virtual {v0}, Landroid/view/ViewConfiguration;->getScaledTouchSlop()I
+
+    move-result v0
+
+    int-to-float v0, v0
+
+    iput v0, p0, Lvk0;->b:F
+
+    .line 7
+    iput-object p2, p0, Lvk0;->d:Lmu4;
+
+    .line 8
+    new-instance p2, Ldyf;
+
+    invoke-direct {p2, p0}, Ldyf;-><init>(Lvk0;)V
+
+    .line 9
+    new-instance v0, Landroid/view/ScaleGestureDetector;
+
+    invoke-direct {v0, p1, p2}, Landroid/view/ScaleGestureDetector;-><init>(Landroid/content/Context;Landroid/view/ScaleGestureDetector$OnScaleGestureListener;)V
+
+    iput-object v0, p0, Lvk0;->f:Landroid/view/ScaleGestureDetector;
+
+    return-void
+.end method
+
+.method public static synthetic l(Lvk0;)Lmu4;
+    .registers 1
+
+    .line 1
+    iget-object p0, p0, Lvk0;->d:Lmu4;
+
+    return-object p0
+.end method
+
+
+# virtual methods
+.method public final m(Landroid/view/MotionEvent;)F
+    .registers 3
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x0
+        }
+        names = {
+            "ev"
+        }
+    .end annotation
+
+    .line 1
+    :try_start_0
+    iget v0, p0, Lvk0;->e:I
+
+    invoke-virtual {p1, v0}, Landroid/view/MotionEvent;->getX(I)F
+
+    move-result p1
+    :try_end_6
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_6} :catch_7
+
+    return p1
+
+    .line 2
+    :catch_7
+    invoke-virtual {p1}, Landroid/view/MotionEvent;->getX()F
+
+    move-result p1
+
+    return p1
+.end method
+
+.method public final n(Landroid/view/MotionEvent;)F
+    .registers 3
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x0
+        }
+        names = {
+            "ev"
+        }
+    .end annotation
+
+    .line 1
+    :try_start_0
+    iget v0, p0, Lvk0;->e:I
+
+    invoke-virtual {p1, v0}, Landroid/view/MotionEvent;->getY(I)F
+
+    move-result p1
+    :try_end_6
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_6} :catch_7
+
+    return p1
+
+    .line 2
+    :catch_7
+    invoke-virtual {p1}, Landroid/view/MotionEvent;->getY()F
+
+    move-result p1
+
+    return p1
+.end method
+
+.method public o()Z
+    .registers 2
+
+    .line 1
+    iget-boolean v0, p0, Lvk0;->h:Z
+
+    return v0
+.end method
+
+.method public p()Z
+    .registers 2
+
+    .line 1
+    iget-object v0, p0, Lvk0;->f:Landroid/view/ScaleGestureDetector;
+
+    invoke-virtual {v0}, Landroid/view/ScaleGestureDetector;->isInProgress()Z
+
+    move-result v0
+
+    return v0
+.end method
+
+.method public q(Landroid/view/MotionEvent;)Z
+    .registers 4
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x0
+        }
+        names = {
+            "ev"
+        }
+    .end annotation
+
+    const/4 v0, 0x1
+
+    .line 1
+    :try_start_1
+    invoke-virtual {p1}, Landroid/view/MotionEvent;->getPointerCount()I
+
+    move-result v1
+
+    if-le v1, v0, :cond_c
+
+    .line 2
+    iget-object v1, p0, Lvk0;->f:Landroid/view/ScaleGestureDetector;
+
+    invoke-virtual {v1, p1}, Landroid/view/ScaleGestureDetector;->onTouchEvent(Landroid/view/MotionEvent;)Z
+
+    .line 3
+    :cond_c
+    invoke-virtual {p0, p1}, Lvk0;->r(Landroid/view/MotionEvent;)Z
+
+    move-result p1
+    :try_end_10
+    .catch Ljava/lang/IllegalArgumentException; {:try_start_1 .. :try_end_10} :catch_11
+
+    return p1
+
+    :catch_11
+    return v0
+.end method
+
+.method public final r(Landroid/view/MotionEvent;)Z
+    .registers 14
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x0
+        }
+        names = {
+            "ev"
+        }
+    .end annotation
+
+    .line 1
+    invoke-virtual {p1}, Landroid/view/MotionEvent;->getAction()I
+
+    move-result v0
+
+    and-int/lit16 v0, v0, 0xff
+
+    const/4 v1, -0x1
+
+    const/4 v2, 0x1
+
+    const/4 v3, 0x0
+
+    if-eqz v0, :cond_e3
+
+    const/4 v4, 0x0
+
+    if-eq v0, v2, :cond_8e
+
+    const/4 v5, 0x2
+
+    if-eq v0, v5, :cond_4f
+
+    const/4 v5, 0x3
+
+    if-eq v0, v5, :cond_42
+
+    const/4 v4, 0x6
+
+    if-eq v0, v4, :cond_19
+
+    goto/16 :goto_102
+
+    .line 2
+    :cond_19
+    invoke-virtual {p1}, Landroid/view/MotionEvent;->getAction()I
+
+    move-result v0
+
+    invoke-static {v0}, Lr68;->a(I)I
+
+    move-result v0
+
+    .line 3
+    invoke-virtual {p1, v0}, Landroid/view/MotionEvent;->getPointerId(I)I
+
+    move-result v4
+
+    .line 4
+    iget v5, p0, Lvk0;->i:I
+
+    if-ne v4, v5, :cond_102
+
+    if-nez v0, :cond_2d
+
+    const/4 v0, 0x1
+
+    goto :goto_2e
+
+    :cond_2d
+    const/4 v0, 0x0
+
+    .line 5
+    :goto_2e
+    invoke-virtual {p1, v0}, Landroid/view/MotionEvent;->getPointerId(I)I
+
+    move-result v4
+
+    iput v4, p0, Lvk0;->i:I
+
+    .line 6
+    invoke-virtual {p1, v0}, Landroid/view/MotionEvent;->getX(I)F
+
+    move-result v4
+
+    iput v4, p0, Lvk0;->j:F
+
+    .line 7
+    invoke-virtual {p1, v0}, Landroid/view/MotionEvent;->getY(I)F
+
+    move-result v0
+
+    iput v0, p0, Lvk0;->k:F
+
+    goto/16 :goto_102
+
+    .line 8
+    :cond_42
+    iput v1, p0, Lvk0;->i:I
+
+    .line 9
+    iget-object v0, p0, Lvk0;->g:Landroid/view/VelocityTracker;
+
+    if-eqz v0, :cond_102
+
+    .line 10
+    invoke-virtual {v0}, Landroid/view/VelocityTracker;->recycle()V
+
+    .line 11
+    iput-object v4, p0, Lvk0;->g:Landroid/view/VelocityTracker;
+
+    goto/16 :goto_102
+
+    .line 12
+    :cond_4f
+    invoke-virtual {p0, p1}, Lvk0;->m(Landroid/view/MotionEvent;)F
+
+    move-result v0
+
+    .line 13
+    invoke-virtual {p0, p1}, Lvk0;->n(Landroid/view/MotionEvent;)F
+
+    move-result v4
+
+    .line 14
+    iget v5, p0, Lvk0;->j:F
+
+    sub-float v5, v0, v5
+
+    iget v6, p0, Lvk0;->k:F
+
+    sub-float v6, v4, v6
+
+    .line 15
+    iget-boolean v7, p0, Lvk0;->h:Z
+
+    if-nez v7, :cond_79
+
+    mul-float v7, v5, v5
+
+    mul-float v8, v6, v6
+
+    add-float/2addr v7, v8
+
+    float-to-double v7, v7
+
+    .line 16
+    invoke-static {v7, v8}, Ljava/lang/Math;->sqrt(D)D
+
+    move-result-wide v7
+
+    iget v9, p0, Lvk0;->b:F
+
+    float-to-double v9, v9
+
+    cmpl-double v11, v7, v9
+
+    if-ltz v11, :cond_76
+
+    const/4 v7, 0x1
+
+    goto :goto_77
+
+    :cond_76
+    const/4 v7, 0x0
+
+    :goto_77
+    iput-boolean v7, p0, Lvk0;->h:Z
+
+    .line 17
+    :cond_79
+    iget-boolean v7, p0, Lvk0;->h:Z
+
+    if-eqz v7, :cond_102
+
+    .line 18
+    iget-object v7, p0, Lvk0;->d:Lmu4;
+
+    invoke-interface {v7, v5, v6}, Lmu4;->onDrag(FF)V
+
+    .line 19
+    iput v0, p0, Lvk0;->j:F
+
+    .line 20
+    iput v4, p0, Lvk0;->k:F
+
+    .line 21
+    iget-object v0, p0, Lvk0;->g:Landroid/view/VelocityTracker;
+
+    if-eqz v0, :cond_102
+
+    .line 22
+    invoke-virtual {v0, p1}, Landroid/view/VelocityTracker;->addMovement(Landroid/view/MotionEvent;)V
+
+    goto :goto_102
+
+    .line 23
+    :cond_8e
+    iput v1, p0, Lvk0;->i:I
+
+    .line 24
+    iget-boolean v0, p0, Lvk0;->h:Z
+
+    if-eqz v0, :cond_d9
+
+    .line 25
+    iget-object v0, p0, Lvk0;->g:Landroid/view/VelocityTracker;
+
+    if-eqz v0, :cond_d9
+
+    .line 26
+    invoke-virtual {p0, p1}, Lvk0;->m(Landroid/view/MotionEvent;)F
+
+    move-result v0
+
+    iput v0, p0, Lvk0;->j:F
+
+    .line 27
+    invoke-virtual {p0, p1}, Lvk0;->n(Landroid/view/MotionEvent;)F
+
+    move-result v0
+
+    iput v0, p0, Lvk0;->k:F
+
+    .line 28
+    iget-object v0, p0, Lvk0;->g:Landroid/view/VelocityTracker;
+
+    invoke-virtual {v0, p1}, Landroid/view/VelocityTracker;->addMovement(Landroid/view/MotionEvent;)V
+
+    .line 29
+    iget-object v0, p0, Lvk0;->g:Landroid/view/VelocityTracker;
+
+    const/16 v5, 0x3e8
+
+    invoke-virtual {v0, v5}, Landroid/view/VelocityTracker;->computeCurrentVelocity(I)V
+
+    .line 30
+    iget-object v0, p0, Lvk0;->g:Landroid/view/VelocityTracker;
+
+    invoke-virtual {v0}, Landroid/view/VelocityTracker;->getXVelocity()F
+
+    move-result v0
+
+    iget-object v5, p0, Lvk0;->g:Landroid/view/VelocityTracker;
+
+    .line 31
+    invoke-virtual {v5}, Landroid/view/VelocityTracker;->getYVelocity()F
+
+    move-result v5
+
+    .line 32
+    invoke-static {v0}, Ljava/lang/Math;->abs(F)F
+
+    move-result v6
+
+    invoke-static {v5}, Ljava/lang/Math;->abs(F)F
+
+    move-result v7
+
+    invoke-static {v6, v7}, Ljava/lang/Math;->max(FF)F
+
+    move-result v6
+
+    iget v7, p0, Lvk0;->c:F
+
+    cmpl-float v6, v6, v7
+
+    if-ltz v6, :cond_d9
+
+    .line 33
+    iget-object v6, p0, Lvk0;->d:Lmu4;
+
+    iget v7, p0, Lvk0;->j:F
+
+    iget v8, p0, Lvk0;->k:F
+
+    neg-float v0, v0
+
+    neg-float v5, v5
+
+    invoke-interface {v6, v7, v8, v0, v5}, Lmu4;->onFling(FFFF)V
+
+    .line 34
+    :cond_d9
+    iget-object v0, p0, Lvk0;->g:Landroid/view/VelocityTracker;
+
+    if-eqz v0, :cond_102
+
+    .line 35
+    invoke-virtual {v0}, Landroid/view/VelocityTracker;->recycle()V
+
+    .line 36
+    iput-object v4, p0, Lvk0;->g:Landroid/view/VelocityTracker;
+
+    goto :goto_102
+
+    .line 37
+    :cond_e3
+    invoke-virtual {p1, v3}, Landroid/view/MotionEvent;->getPointerId(I)I
+
+    move-result v0
+
+    iput v0, p0, Lvk0;->i:I
+
+    .line 38
+    invoke-static {}, Landroid/view/VelocityTracker;->obtain()Landroid/view/VelocityTracker;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lvk0;->g:Landroid/view/VelocityTracker;
+
+    if-eqz v0, :cond_f4
+
+    .line 39
+    invoke-virtual {v0, p1}, Landroid/view/VelocityTracker;->addMovement(Landroid/view/MotionEvent;)V
+
+    .line 40
+    :cond_f4
+    invoke-virtual {p0, p1}, Lvk0;->m(Landroid/view/MotionEvent;)F
+
+    move-result v0
+
+    iput v0, p0, Lvk0;->j:F
+
+    .line 41
+    invoke-virtual {p0, p1}, Lvk0;->n(Landroid/view/MotionEvent;)F
+
+    move-result v0
+
+    iput v0, p0, Lvk0;->k:F
+
+    .line 42
+    iput-boolean v3, p0, Lvk0;->h:Z
+
+    .line 43
+    :cond_102
+    :goto_102
+    iget v0, p0, Lvk0;->i:I
+
+    if-eq v0, v1, :cond_107
+
+    move v3, v0
+
+    .line 44
+    :cond_107
+    invoke-virtual {p1, v3}, Landroid/view/MotionEvent;->findPointerIndex(I)I
+
+    move-result p1
+
+    iput p1, p0, Lvk0;->e:I
+
+    return v2
+.end method

@@ -1,0 +1,209 @@
+.class public final Lex5$b;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Ljava/util/Iterator;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lex5;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x11
+    name = "b"
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Ljava/lang/Object;",
+        "Ljava/util/Iterator<",
+        "Ljava/lang/CharSequence;",
+        ">;"
+    }
+.end annotation
+
+
+# instance fields
+.field public final a:I
+
+.field public b:I
+
+.field public final synthetic c:Lex5;
+
+.field public final d:Ljava/lang/CharSequence;
+
+
+# direct methods
+.method public constructor <init>(Lex5;Ljava/lang/CharSequence;)V
+    .registers 3
+
+    .line 1
+    iput-object p1, p0, Lex5$b;->c:Lex5;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 2
+    iput-object p2, p0, Lex5$b;->d:Ljava/lang/CharSequence;
+
+    .line 3
+    invoke-static {p2}, Lfpz;->af(Ljava/lang/CharSequence;)I
+
+    move-result p1
+
+    iput p1, p0, Lex5$b;->a:I
+
+    .line 4
+    invoke-virtual {p0}, Lex5$b;->f()I
+
+    move-result p1
+
+    iput p1, p0, Lex5$b;->b:I
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public e()Ljava/lang/CharSequence;
+    .registers 3
+
+    .line 1
+    invoke-virtual {p0}, Lex5$b;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_19
+
+    .line 2
+    iget-object v0, p0, Lex5$b;->c:Lex5;
+
+    invoke-static {v0}, Lex5;->b(Lex5;)[Ljava/lang/CharSequence;
+
+    move-result-object v0
+
+    iget v1, p0, Lex5$b;->b:I
+
+    add-int/lit8 v1, v1, 0x1
+
+    aget-object v0, v0, v1
+
+    .line 3
+    invoke-virtual {p0}, Lex5$b;->f()I
+
+    move-result v1
+
+    iput v1, p0, Lex5$b;->b:I
+
+    return-object v0
+
+    .line 4
+    :cond_19
+    new-instance v0, Ljava/util/NoSuchElementException;
+
+    invoke-direct {v0}, Ljava/util/NoSuchElementException;-><init>()V
+
+    throw v0
+.end method
+
+.method public final f()I
+    .registers 5
+
+    .line 1
+    iget v0, p0, Lex5$b;->b:I
+
+    :goto_2
+    iget-object v1, p0, Lex5$b;->c:Lex5;
+
+    invoke-static {v1}, Lex5;->b(Lex5;)[Ljava/lang/CharSequence;
+
+    move-result-object v1
+
+    array-length v1, v1
+
+    if-ge v0, v1, :cond_27
+
+    .line 2
+    iget-object v1, p0, Lex5$b;->c:Lex5;
+
+    invoke-static {v1}, Lex5;->b(Lex5;)[Ljava/lang/CharSequence;
+
+    move-result-object v1
+
+    aget-object v1, v1, v0
+
+    .line 3
+    iget v2, p0, Lex5$b;->a:I
+
+    invoke-static {v1}, Lfpz;->af(Ljava/lang/CharSequence;)I
+
+    move-result v3
+
+    if-ne v2, v3, :cond_24
+
+    iget-object v2, p0, Lex5$b;->d:Ljava/lang/CharSequence;
+
+    invoke-static {v2, v1}, Lfpz;->x(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_24
+
+    return v0
+
+    :cond_24
+    add-int/lit8 v0, v0, 0x2
+
+    goto :goto_2
+
+    :cond_27
+    const/4 v0, -0x1
+
+    return v0
+.end method
+
+.method public hasNext()Z
+    .registers 3
+
+    .line 1
+    iget v0, p0, Lex5$b;->b:I
+
+    const/4 v1, -0x1
+
+    if-eq v0, v1, :cond_7
+
+    const/4 v0, 0x1
+
+    goto :goto_8
+
+    :cond_7
+    const/4 v0, 0x0
+
+    :goto_8
+    return v0
+.end method
+
+.method public bridge synthetic next()Ljava/lang/Object;
+    .registers 2
+
+    .line 1
+    invoke-virtual {p0}, Lex5$b;->e()Ljava/lang/CharSequence;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public remove()V
+    .registers 3
+
+    .line 1
+    new-instance v0, Ljava/lang/UnsupportedOperationException;
+
+    const-string v1, "read only"
+
+    invoke-direct {v0, v1}, Ljava/lang/UnsupportedOperationException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+.end method

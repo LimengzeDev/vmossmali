@@ -1,0 +1,103 @@
+.class public Lde3;
+.super Ljava/lang/Object;
+
+
+# direct methods
+.method public constructor <init>()V
+    .registers 1
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public a(Ljava/security/cert/X509CertSelector;)Lbv8;
+    .registers 5
+
+    :try_start_0
+    invoke-virtual {p1}, Ljava/security/cert/X509CertSelector;->getSubjectKeyIdentifier()[B
+
+    move-result-object v0
+
+    if-eqz v0, :cond_24
+
+    new-instance v0, Lbv8;
+
+    invoke-virtual {p1}, Ljava/security/cert/X509CertSelector;->getIssuerAsBytes()[B
+
+    move-result-object v1
+
+    invoke-static {v1}, Lzt8;->j(Ljava/lang/Object;)Lzt8;
+
+    move-result-object v1
+
+    invoke-virtual {p1}, Ljava/security/cert/X509CertSelector;->getSerialNumber()Ljava/math/BigInteger;
+
+    move-result-object v2
+
+    invoke-virtual {p1}, Ljava/security/cert/X509CertSelector;->getSubjectKeyIdentifier()[B
+
+    move-result-object p1
+
+    invoke-static {p1}, Lgrz;->t(Ljava/lang/Object;)Lgrz;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Lgrz;->u()[B
+
+    move-result-object p1
+
+    invoke-direct {v0, v1, v2, p1}, Lbv8;-><init>(Lzt8;Ljava/math/BigInteger;[B)V
+
+    return-object v0
+
+    :cond_24
+    new-instance v0, Lbv8;
+
+    invoke-virtual {p1}, Ljava/security/cert/X509CertSelector;->getIssuerAsBytes()[B
+
+    move-result-object v1
+
+    invoke-static {v1}, Lzt8;->j(Ljava/lang/Object;)Lzt8;
+
+    move-result-object v1
+
+    invoke-virtual {p1}, Ljava/security/cert/X509CertSelector;->getSerialNumber()Ljava/math/BigInteger;
+
+    move-result-object p1
+
+    invoke-direct {v0, v1, p1}, Lbv8;-><init>(Lzt8;Ljava/math/BigInteger;)V
+    :try_end_35
+    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_35} :catch_36
+
+    return-object v0
+
+    :catch_36
+    move-exception p1
+
+    new-instance v0, Ljava/lang/IllegalArgumentException;
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "unable to convert issuer: "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p1}, Ljava/io/IOException;->getMessage()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-direct {v0, p1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+.end method

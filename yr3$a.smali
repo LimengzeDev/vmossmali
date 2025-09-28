@@ -1,0 +1,520 @@
+.class public final Lyr3$a;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lyr3;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = "a"
+.end annotation
+
+
+# static fields
+.field public static final a:Ljava/lang/String; = "User-Agent"
+
+.field public static final b:Ljava/lang/String;
+
+.field public static final c:Ljava/util/Map;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/Map<",
+            "Ljava/lang/String;",
+            "Ljava/util/List<",
+            "Lxr3;",
+            ">;>;"
+        }
+    .end annotation
+.end field
+
+
+# instance fields
+.field public d:Ljava/util/Map;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/Map<",
+            "Ljava/lang/String;",
+            "Ljava/util/List<",
+            "Lxr3;",
+            ">;>;"
+        }
+    .end annotation
+.end field
+
+.field public e:Z
+
+.field public f:Z
+
+
+# direct methods
+.method public static constructor <clinit>()V
+    .registers 3
+
+    .line 1
+    invoke-static {}, Lyr3$a;->g()Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, Lyr3$a;->b:Ljava/lang/String;
+
+    .line 2
+    new-instance v1, Ljava/util/HashMap;
+
+    const/4 v2, 0x2
+
+    invoke-direct {v1, v2}, Ljava/util/HashMap;-><init>(I)V
+
+    .line 3
+    invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_20
+
+    .line 4
+    new-instance v2, Lyr3$b;
+
+    invoke-direct {v2, v0}, Lyr3$b;-><init>(Ljava/lang/String;)V
+
+    .line 5
+    invoke-static {v2}, Ljava/util/Collections;->singletonList(Ljava/lang/Object;)Ljava/util/List;
+
+    move-result-object v0
+
+    const-string v2, "User-Agent"
+
+    .line 6
+    invoke-interface {v1, v2, v0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 7
+    :cond_20
+    invoke-static {v1}, Ljava/util/Collections;->unmodifiableMap(Ljava/util/Map;)Ljava/util/Map;
+
+    move-result-object v0
+
+    sput-object v0, Lyr3$a;->c:Ljava/util/Map;
+
+    return-void
+.end method
+
+.method public constructor <init>()V
+    .registers 3
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    const/4 v0, 0x1
+
+    .line 2
+    iput-boolean v0, p0, Lyr3$a;->f:Z
+
+    .line 3
+    sget-object v1, Lyr3$a;->c:Ljava/util/Map;
+
+    iput-object v1, p0, Lyr3$a;->d:Ljava/util/Map;
+
+    .line 4
+    iput-boolean v0, p0, Lyr3$a;->e:Z
+
+    return-void
+.end method
+
+.method public static g()Ljava/lang/String;
+    .registers 6
+    .annotation build Landroidx/annotation/VisibleForTesting;
+    .end annotation
+
+    const-string v0, "http.agent"
+
+    .line 1
+    invoke-static {v0}, Ljava/lang/System;->getProperty(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 2
+    invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_d
+
+    return-object v0
+
+    .line 3
+    :cond_d
+    invoke-virtual {v0}, Ljava/lang/String;->length()I
+
+    move-result v1
+
+    .line 4
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/String;->length()I
+
+    move-result v3
+
+    invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(I)V
+
+    const/4 v3, 0x0
+
+    :goto_1b
+    if-ge v3, v1, :cond_39
+
+    .line 5
+    invoke-virtual {v0, v3}, Ljava/lang/String;->charAt(I)C
+
+    move-result v4
+
+    const/16 v5, 0x1f
+
+    if-gt v4, v5, :cond_29
+
+    const/16 v5, 0x9
+
+    if-ne v4, v5, :cond_31
+
+    :cond_29
+    const/16 v5, 0x7f
+
+    if-ge v4, v5, :cond_31
+
+    .line 6
+    invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    goto :goto_36
+
+    :cond_31
+    const/16 v4, 0x3f
+
+    .line 7
+    invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    :goto_36
+    add-int/lit8 v3, v3, 0x1
+
+    goto :goto_1b
+
+    .line 8
+    :cond_39
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+
+# virtual methods
+.method public h(Ljava/lang/String;Lxr3;)Lyr3$a;
+    .registers 4
+    .param p1    # Ljava/lang/String;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p2    # Lxr3;
+        .annotation build Landroidx/annotation/Nullable;
+        .end annotation
+    .end param
+
+    .line 1
+    invoke-virtual {p0}, Lyr3$a;->m()V
+
+    if-nez p2, :cond_b
+
+    .line 2
+    iget-object p2, p0, Lyr3$a;->d:Ljava/util/Map;
+
+    invoke-interface {p2, p1}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
+
+    goto :goto_15
+
+    .line 3
+    :cond_b
+    invoke-virtual {p0, p1}, Lyr3$a;->o(Ljava/lang/String;)Ljava/util/List;
+
+    move-result-object v0
+
+    .line 4
+    invoke-interface {v0}, Ljava/util/List;->clear()V
+
+    .line 5
+    invoke-interface {v0, p2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 6
+    :goto_15
+    iget-boolean p2, p0, Lyr3$a;->e:Z
+
+    if-eqz p2, :cond_24
+
+    const-string p2, "User-Agent"
+
+    invoke-virtual {p2, p1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_24
+
+    const/4 p1, 0x0
+
+    .line 7
+    iput-boolean p1, p0, Lyr3$a;->e:Z
+
+    :cond_24
+    return-object p0
+.end method
+
+.method public i(Ljava/lang/String;Ljava/lang/String;)Lyr3$a;
+    .registers 4
+    .param p1    # Ljava/lang/String;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p2    # Ljava/lang/String;
+        .annotation build Landroidx/annotation/Nullable;
+        .end annotation
+    .end param
+
+    if-nez p2, :cond_4
+
+    const/4 p2, 0x0
+
+    goto :goto_a
+
+    .line 1
+    :cond_4
+    new-instance v0, Lyr3$b;
+
+    invoke-direct {v0, p2}, Lyr3$b;-><init>(Ljava/lang/String;)V
+
+    move-object p2, v0
+
+    :goto_a
+    invoke-virtual {p0, p1, p2}, Lyr3$a;->h(Ljava/lang/String;Lxr3;)Lyr3$a;
+
+    move-result-object p1
+
+    return-object p1
+.end method
+
+.method public j(Ljava/lang/String;Ljava/lang/String;)Lyr3$a;
+    .registers 4
+    .param p1    # Ljava/lang/String;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p2    # Ljava/lang/String;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+
+    .line 1
+    new-instance v0, Lyr3$b;
+
+    invoke-direct {v0, p2}, Lyr3$b;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {p0, p1, v0}, Lyr3$a;->n(Ljava/lang/String;Lxr3;)Lyr3$a;
+
+    move-result-object p1
+
+    return-object p1
+.end method
+
+.method public k()Lyr3;
+    .registers 3
+
+    const/4 v0, 0x1
+
+    .line 1
+    iput-boolean v0, p0, Lyr3$a;->f:Z
+
+    .line 2
+    new-instance v0, Lyr3;
+
+    iget-object v1, p0, Lyr3$a;->d:Ljava/util/Map;
+
+    invoke-direct {v0, v1}, Lyr3;-><init>(Ljava/util/Map;)V
+
+    return-object v0
+.end method
+
+.method public final l()Ljava/util/Map;
+    .registers 6
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Ljava/util/Map<",
+            "Ljava/lang/String;",
+            "Ljava/util/List<",
+            "Lxr3;",
+            ">;>;"
+        }
+    .end annotation
+
+    .line 1
+    new-instance v0, Ljava/util/HashMap;
+
+    iget-object v1, p0, Lyr3$a;->d:Ljava/util/Map;
+
+    invoke-interface {v1}, Ljava/util/Map;->size()I
+
+    move-result v1
+
+    invoke-direct {v0, v1}, Ljava/util/HashMap;-><init>(I)V
+
+    .line 2
+    iget-object v1, p0, Lyr3$a;->d:Ljava/util/Map;
+
+    invoke-interface {v1}, Ljava/util/Map;->entrySet()Ljava/util/Set;
+
+    move-result-object v1
+
+    invoke-interface {v1}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+
+    move-result-object v1
+
+    :goto_15
+    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_34
+
+    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Ljava/util/Map$Entry;
+
+    .line 3
+    new-instance v3, Ljava/util/ArrayList;
+
+    invoke-interface {v2}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Ljava/util/Collection;
+
+    invoke-direct {v3, v4}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
+
+    .line 4
+    invoke-interface {v2}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
+
+    move-result-object v2
+
+    invoke-interface {v0, v2, v3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    goto :goto_15
+
+    :cond_34
+    return-object v0
+.end method
+
+.method public final m()V
+    .registers 2
+
+    .line 1
+    iget-boolean v0, p0, Lyr3$a;->f:Z
+
+    if-eqz v0, :cond_d
+
+    const/4 v0, 0x0
+
+    .line 2
+    iput-boolean v0, p0, Lyr3$a;->f:Z
+
+    .line 3
+    invoke-virtual {p0}, Lyr3$a;->l()Ljava/util/Map;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lyr3$a;->d:Ljava/util/Map;
+
+    :cond_d
+    return-void
+.end method
+
+.method public n(Ljava/lang/String;Lxr3;)Lyr3$a;
+    .registers 4
+    .param p1    # Ljava/lang/String;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p2    # Lxr3;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+
+    .line 1
+    iget-boolean v0, p0, Lyr3$a;->e:Z
+
+    if-eqz v0, :cond_11
+
+    const-string v0, "User-Agent"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_11
+
+    .line 2
+    invoke-virtual {p0, p1, p2}, Lyr3$a;->h(Ljava/lang/String;Lxr3;)Lyr3$a;
+
+    move-result-object p1
+
+    return-object p1
+
+    .line 3
+    :cond_11
+    invoke-virtual {p0}, Lyr3$a;->m()V
+
+    .line 4
+    invoke-virtual {p0, p1}, Lyr3$a;->o(Ljava/lang/String;)Ljava/util/List;
+
+    move-result-object p1
+
+    invoke-interface {p1, p2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    return-object p0
+.end method
+
+.method public final o(Ljava/lang/String;)Ljava/util/List;
+    .registers 4
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/String;",
+            ")",
+            "Ljava/util/List<",
+            "Lxr3;",
+            ">;"
+        }
+    .end annotation
+
+    .line 1
+    iget-object v0, p0, Lyr3$a;->d:Ljava/util/Map;
+
+    invoke-interface {v0, p1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/util/List;
+
+    if-nez v0, :cond_14
+
+    .line 2
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    .line 3
+    iget-object v1, p0, Lyr3$a;->d:Ljava/util/Map;
+
+    invoke-interface {v1, p1, v0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    :cond_14
+    return-object v0
+.end method

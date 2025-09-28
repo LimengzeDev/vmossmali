@@ -1,0 +1,148 @@
+.class public Lgc3;
+.super Ljava/lang/Object;
+
+
+# instance fields
+.field public a:Ljava/util/List;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/List<",
+            "Ljava/lang/reflect/Field;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field public b:Ljava/util/concurrent/ConcurrentHashMap;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/concurrent/ConcurrentHashMap<",
+            "Ljava/lang/String;",
+            "Lhc3;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+
+# direct methods
+.method public constructor <init>(Ljava/lang/Class;)V
+    .registers 4
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    new-instance v0, Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-direct {v0}, Ljava/util/concurrent/ConcurrentHashMap;-><init>()V
+
+    iput-object v0, p0, Lgc3;->b:Ljava/util/concurrent/ConcurrentHashMap;
+
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    iput-object v0, p0, Lgc3;->a:Ljava/util/List;
+
+    :goto_11
+    const-class v0, Ljava/lang/Object;
+
+    invoke-virtual {v0, p1}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_27
+
+    iget-object v0, p0, Lgc3;->a:Ljava/util/List;
+
+    invoke-virtual {p1}, Ljava/lang/Class;->getDeclaredFields()[Ljava/lang/reflect/Field;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Ljava/util/Collections;->addAll(Ljava/util/Collection;[Ljava/lang/Object;)Z
+
+    invoke-virtual {p1}, Ljava/lang/Class;->getSuperclass()Ljava/lang/Class;
+
+    move-result-object p1
+
+    goto :goto_11
+
+    :cond_27
+    iget-object p1, p0, Lgc3;->a:Ljava/util/List;
+
+    invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object p1
+
+    :cond_2d
+    :goto_2d
+    invoke-interface {p1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_47
+
+    invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/reflect/Field;
+
+    invoke-virtual {v0}, Ljava/lang/reflect/Field;->getModifiers()I
+
+    move-result v0
+
+    invoke-static {v0}, Ljava/lang/reflect/Modifier;->isFinal(I)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_2d
+
+    invoke-interface {p1}, Ljava/util/Iterator;->remove()V
+
+    goto :goto_2d
+
+    :cond_47
+    return-void
+.end method
+
+
+# virtual methods
+.method public c(Ljava/lang/String;)Lhc3;
+    .registers 3
+
+    iget-object v0, p0, Lgc3;->b:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v0, p1}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Lhc3;
+
+    return-object p1
+.end method
+
+.method public d(Ljava/lang/String;Lhc3;)V
+    .registers 4
+
+    iget-object v0, p0, Lgc3;->b:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v0, p1, p2}, Ljava/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    return-void
+.end method
+
+.method public e()Ljava/util/List;
+    .registers 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Ljava/util/List<",
+            "Ljava/lang/reflect/Field;",
+            ">;"
+        }
+    .end annotation
+
+    iget-object v0, p0, Lgc3;->a:Ljava/util/List;
+
+    return-object v0
+.end method

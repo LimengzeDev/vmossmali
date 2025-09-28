@@ -1,0 +1,31 @@
+.class public final Ldua;
+.super Lej3;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lud0;->o(Lorg/json/JSONObject;)Lud0;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x9
+    name = null
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Lej3<",
+        "Lqa1;",
+        ">;"
+    }
+.end annotation
+
+
+# direct methods
+.method public constructor <init>()V
+    .registers 1
+
+    invoke-direct {p0}, Lej3;-><init>()V
+
+    return-void
+.end method

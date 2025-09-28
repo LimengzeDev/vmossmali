@@ -1,0 +1,1068 @@
+.class final Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;
+.super Ljava/util/concurrent/atomic/AtomicInteger;
+
+# interfaces
+.implements Lio/reactivex/FlowableSubscriber;
+.implements Lak7;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = "FlatMapSingleSubscriber"
+.end annotation
+
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber$InnerObserver;
+    }
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "<T:",
+        "Ljava/lang/Object;",
+        "R:",
+        "Ljava/lang/Object;",
+        ">",
+        "Ljava/util/concurrent/atomic/AtomicInteger;",
+        "Lio/reactivex/FlowableSubscriber<",
+        "TT;>;",
+        "Lak7;"
+    }
+.end annotation
+
+
+# static fields
+.field private static final serialVersionUID:J = 0x775a28d5b42d01b7L
+
+
+# instance fields
+.field public final active:Ljava/util/concurrent/atomic/AtomicInteger;
+
+.field public volatile cancelled:Z
+
+.field public final delayErrors:Z
+
+.field public final downstream:Loj7;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Loj7<",
+            "-TR;>;"
+        }
+    .end annotation
+.end field
+
+.field public final errors:Lio/reactivex/internal/util/AtomicThrowable;
+
+.field public final mapper:Lio/reactivex/functions/Function;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Lio/reactivex/functions/Function<",
+            "-TT;+",
+            "Lio/reactivex/SingleSource<",
+            "+TR;>;>;"
+        }
+    .end annotation
+.end field
+
+.field public final maxConcurrency:I
+
+.field public final queue:Ljava/util/concurrent/atomic/AtomicReference;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/concurrent/atomic/AtomicReference<",
+            "Lio/reactivex/internal/queue/SpscLinkedArrayQueue<",
+            "TR;>;>;"
+        }
+    .end annotation
+.end field
+
+.field public final requested:Ljava/util/concurrent/atomic/AtomicLong;
+
+.field public final set:Lio/reactivex/disposables/CompositeDisposable;
+
+.field public upstream:Lak7;
+
+
+# direct methods
+.method public constructor <init>(Loj7;Lio/reactivex/functions/Function;ZI)V
+    .registers 5
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Loj7<",
+            "-TR;>;",
+            "Lio/reactivex/functions/Function<",
+            "-TT;+",
+            "Lio/reactivex/SingleSource<",
+            "+TR;>;>;ZI)V"
+        }
+    .end annotation
+
+    .line 1
+    invoke-direct {p0}, Ljava/util/concurrent/atomic/AtomicInteger;-><init>()V
+
+    .line 2
+    iput-object p1, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->downstream:Loj7;
+
+    .line 3
+    iput-object p2, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->mapper:Lio/reactivex/functions/Function;
+
+    .line 4
+    iput-boolean p3, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->delayErrors:Z
+
+    .line 5
+    iput p4, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->maxConcurrency:I
+
+    .line 6
+    new-instance p1, Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-direct {p1}, Ljava/util/concurrent/atomic/AtomicLong;-><init>()V
+
+    iput-object p1, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->requested:Ljava/util/concurrent/atomic/AtomicLong;
+
+    .line 7
+    new-instance p1, Lio/reactivex/disposables/CompositeDisposable;
+
+    invoke-direct {p1}, Lio/reactivex/disposables/CompositeDisposable;-><init>()V
+
+    iput-object p1, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->set:Lio/reactivex/disposables/CompositeDisposable;
+
+    .line 8
+    new-instance p1, Lio/reactivex/internal/util/AtomicThrowable;
+
+    invoke-direct {p1}, Lio/reactivex/internal/util/AtomicThrowable;-><init>()V
+
+    iput-object p1, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->errors:Lio/reactivex/internal/util/AtomicThrowable;
+
+    .line 9
+    new-instance p1, Ljava/util/concurrent/atomic/AtomicInteger;
+
+    const/4 p2, 0x1
+
+    invoke-direct {p1, p2}, Ljava/util/concurrent/atomic/AtomicInteger;-><init>(I)V
+
+    iput-object p1, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->active:Ljava/util/concurrent/atomic/AtomicInteger;
+
+    .line 10
+    new-instance p1, Ljava/util/concurrent/atomic/AtomicReference;
+
+    invoke-direct {p1}, Ljava/util/concurrent/atomic/AtomicReference;-><init>()V
+
+    iput-object p1, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->queue:Ljava/util/concurrent/atomic/AtomicReference;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public cancel()V
+    .registers 2
+
+    const/4 v0, 0x1
+
+    .line 1
+    iput-boolean v0, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->cancelled:Z
+
+    .line 2
+    iget-object v0, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->upstream:Lak7;
+
+    invoke-interface {v0}, Lak7;->cancel()V
+
+    .line 3
+    iget-object v0, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->set:Lio/reactivex/disposables/CompositeDisposable;
+
+    invoke-virtual {v0}, Lio/reactivex/disposables/CompositeDisposable;->dispose()V
+
+    return-void
+.end method
+
+.method public clear()V
+    .registers 2
+
+    .line 1
+    iget-object v0, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->queue:Ljava/util/concurrent/atomic/AtomicReference;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicReference;->get()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lio/reactivex/internal/queue/SpscLinkedArrayQueue;
+
+    if-eqz v0, :cond_d
+
+    .line 2
+    invoke-virtual {v0}, Lio/reactivex/internal/queue/SpscLinkedArrayQueue;->clear()V
+
+    :cond_d
+    return-void
+.end method
+
+.method public drain()V
+    .registers 2
+
+    .line 1
+    invoke-virtual {p0}, Ljava/util/concurrent/atomic/AtomicInteger;->getAndIncrement()I
+
+    move-result v0
+
+    if-nez v0, :cond_9
+
+    .line 2
+    invoke-virtual {p0}, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->drainLoop()V
+
+    :cond_9
+    return-void
+.end method
+
+.method public drainLoop()V
+    .registers 18
+
+    move-object/from16 v0, p0
+
+    .line 1
+    iget-object v1, v0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->downstream:Loj7;
+
+    .line 2
+    iget-object v2, v0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->active:Ljava/util/concurrent/atomic/AtomicInteger;
+
+    .line 3
+    iget-object v3, v0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->queue:Ljava/util/concurrent/atomic/AtomicReference;
+
+    const/4 v4, 0x1
+
+    const/4 v5, 0x1
+
+    .line 4
+    :cond_a
+    iget-object v6, v0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->requested:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v6}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v6
+
+    const-wide/16 v8, 0x0
+
+    move-wide v10, v8
+
+    :goto_13
+    const/4 v12, 0x0
+
+    cmp-long v13, v10, v6
+
+    if-eqz v13, :cond_77
+
+    .line 5
+    iget-boolean v14, v0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->cancelled:Z
+
+    if-eqz v14, :cond_20
+
+    .line 6
+    invoke-virtual/range {p0 .. p0}, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->clear()V
+
+    return-void
+
+    .line 7
+    :cond_20
+    iget-boolean v14, v0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->delayErrors:Z
+
+    if-nez v14, :cond_3b
+
+    .line 8
+    iget-object v14, v0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->errors:Lio/reactivex/internal/util/AtomicThrowable;
+
+    invoke-virtual {v14}, Ljava/util/concurrent/atomic/AtomicReference;->get()Ljava/lang/Object;
+
+    move-result-object v14
+
+    check-cast v14, Ljava/lang/Throwable;
+
+    if-eqz v14, :cond_3b
+
+    .line 9
+    iget-object v2, v0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->errors:Lio/reactivex/internal/util/AtomicThrowable;
+
+    invoke-virtual {v2}, Lio/reactivex/internal/util/AtomicThrowable;->terminate()Ljava/lang/Throwable;
+
+    move-result-object v2
+
+    .line 10
+    invoke-virtual/range {p0 .. p0}, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->clear()V
+
+    .line 11
+    invoke-interface {v1, v2}, Loj7;->onError(Ljava/lang/Throwable;)V
+
+    return-void
+
+    .line 12
+    :cond_3b
+    invoke-virtual {v2}, Ljava/util/concurrent/atomic/AtomicInteger;->get()I
+
+    move-result v14
+
+    if-nez v14, :cond_43
+
+    const/4 v14, 0x1
+
+    goto :goto_44
+
+    :cond_43
+    const/4 v14, 0x0
+
+    .line 13
+    :goto_44
+    invoke-virtual {v3}, Ljava/util/concurrent/atomic/AtomicReference;->get()Ljava/lang/Object;
+
+    move-result-object v15
+
+    check-cast v15, Lio/reactivex/internal/queue/SpscLinkedArrayQueue;
+
+    if-eqz v15, :cond_51
+
+    .line 14
+    invoke-virtual {v15}, Lio/reactivex/internal/queue/SpscLinkedArrayQueue;->poll()Ljava/lang/Object;
+
+    move-result-object v15
+
+    goto :goto_52
+
+    :cond_51
+    const/4 v15, 0x0
+
+    :goto_52
+    if-nez v15, :cond_57
+
+    const/16 v16, 0x1
+
+    goto :goto_59
+
+    :cond_57
+    const/16 v16, 0x0
+
+    :goto_59
+    if-eqz v14, :cond_6d
+
+    if-eqz v16, :cond_6d
+
+    .line 15
+    iget-object v2, v0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->errors:Lio/reactivex/internal/util/AtomicThrowable;
+
+    invoke-virtual {v2}, Lio/reactivex/internal/util/AtomicThrowable;->terminate()Ljava/lang/Throwable;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_69
+
+    .line 16
+    invoke-interface {v1, v2}, Loj7;->onError(Ljava/lang/Throwable;)V
+
+    goto :goto_6c
+
+    .line 17
+    :cond_69
+    invoke-interface {v1}, Loj7;->onComplete()V
+
+    :goto_6c
+    return-void
+
+    :cond_6d
+    if-eqz v16, :cond_70
+
+    goto :goto_77
+
+    .line 18
+    :cond_70
+    invoke-interface {v1, v15}, Loj7;->onNext(Ljava/lang/Object;)V
+
+    const-wide/16 v12, 0x1
+
+    add-long/2addr v10, v12
+
+    goto :goto_13
+
+    :cond_77
+    :goto_77
+    if-nez v13, :cond_c8
+
+    .line 19
+    iget-boolean v6, v0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->cancelled:Z
+
+    if-eqz v6, :cond_81
+
+    .line 20
+    invoke-virtual/range {p0 .. p0}, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->clear()V
+
+    return-void
+
+    .line 21
+    :cond_81
+    iget-boolean v6, v0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->delayErrors:Z
+
+    if-nez v6, :cond_9c
+
+    .line 22
+    iget-object v6, v0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->errors:Lio/reactivex/internal/util/AtomicThrowable;
+
+    invoke-virtual {v6}, Ljava/util/concurrent/atomic/AtomicReference;->get()Ljava/lang/Object;
+
+    move-result-object v6
+
+    check-cast v6, Ljava/lang/Throwable;
+
+    if-eqz v6, :cond_9c
+
+    .line 23
+    iget-object v2, v0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->errors:Lio/reactivex/internal/util/AtomicThrowable;
+
+    invoke-virtual {v2}, Lio/reactivex/internal/util/AtomicThrowable;->terminate()Ljava/lang/Throwable;
+
+    move-result-object v2
+
+    .line 24
+    invoke-virtual/range {p0 .. p0}, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->clear()V
+
+    .line 25
+    invoke-interface {v1, v2}, Loj7;->onError(Ljava/lang/Throwable;)V
+
+    return-void
+
+    .line 26
+    :cond_9c
+    invoke-virtual {v2}, Ljava/util/concurrent/atomic/AtomicInteger;->get()I
+
+    move-result v6
+
+    if-nez v6, :cond_a4
+
+    const/4 v6, 0x1
+
+    goto :goto_a5
+
+    :cond_a4
+    const/4 v6, 0x0
+
+    .line 27
+    :goto_a5
+    invoke-virtual {v3}, Ljava/util/concurrent/atomic/AtomicReference;->get()Ljava/lang/Object;
+
+    move-result-object v7
+
+    check-cast v7, Lio/reactivex/internal/queue/SpscLinkedArrayQueue;
+
+    if-eqz v7, :cond_b3
+
+    .line 28
+    invoke-virtual {v7}, Lio/reactivex/internal/queue/SpscLinkedArrayQueue;->isEmpty()Z
+
+    move-result v7
+
+    if-eqz v7, :cond_b4
+
+    :cond_b3
+    const/4 v12, 0x1
+
+    :cond_b4
+    if-eqz v6, :cond_c8
+
+    if-eqz v12, :cond_c8
+
+    .line 29
+    iget-object v2, v0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->errors:Lio/reactivex/internal/util/AtomicThrowable;
+
+    invoke-virtual {v2}, Lio/reactivex/internal/util/AtomicThrowable;->terminate()Ljava/lang/Throwable;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_c4
+
+    .line 30
+    invoke-interface {v1, v2}, Loj7;->onError(Ljava/lang/Throwable;)V
+
+    goto :goto_c7
+
+    .line 31
+    :cond_c4
+    invoke-interface {v1}, Loj7;->onComplete()V
+
+    :goto_c7
+    return-void
+
+    :cond_c8
+    cmp-long v6, v10, v8
+
+    if-eqz v6, :cond_dd
+
+    .line 32
+    iget-object v6, v0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->requested:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-static {v6, v10, v11}, Lio/reactivex/internal/util/BackpressureHelper;->produced(Ljava/util/concurrent/atomic/AtomicLong;J)J
+
+    .line 33
+    iget v6, v0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->maxConcurrency:I
+
+    const v7, 0x7fffffff
+
+    if-eq v6, v7, :cond_dd
+
+    .line 34
+    iget-object v6, v0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->upstream:Lak7;
+
+    invoke-interface {v6, v10, v11}, Lak7;->request(J)V
+
+    :cond_dd
+    neg-int v5, v5
+
+    .line 35
+    invoke-virtual {v0, v5}, Ljava/util/concurrent/atomic/AtomicInteger;->addAndGet(I)I
+
+    move-result v5
+
+    if-nez v5, :cond_a
+
+    return-void
+.end method
+
+.method public getOrCreateQueue()Lio/reactivex/internal/queue/SpscLinkedArrayQueue;
+    .registers 4
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Lio/reactivex/internal/queue/SpscLinkedArrayQueue<",
+            "TR;>;"
+        }
+    .end annotation
+
+    .line 1
+    :cond_0
+    iget-object v0, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->queue:Ljava/util/concurrent/atomic/AtomicReference;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicReference;->get()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lio/reactivex/internal/queue/SpscLinkedArrayQueue;
+
+    if-eqz v0, :cond_b
+
+    return-object v0
+
+    .line 2
+    :cond_b
+    new-instance v0, Lio/reactivex/internal/queue/SpscLinkedArrayQueue;
+
+    invoke-static {}, Lio/reactivex/Flowable;->bufferSize()I
+
+    move-result v1
+
+    invoke-direct {v0, v1}, Lio/reactivex/internal/queue/SpscLinkedArrayQueue;-><init>(I)V
+
+    .line 3
+    iget-object v1, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->queue:Ljava/util/concurrent/atomic/AtomicReference;
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v1, v2, v0}, Ljava/util/concurrent/atomic/AtomicReference;->compareAndSet(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_0
+
+    return-object v0
+.end method
+
+.method public innerError(Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber$InnerObserver;Ljava/lang/Throwable;)V
+    .registers 5
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber<",
+            "TT;TR;>.InnerObserver;",
+            "Ljava/lang/Throwable;",
+            ")V"
+        }
+    .end annotation
+
+    .line 1
+    iget-object v0, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->set:Lio/reactivex/disposables/CompositeDisposable;
+
+    invoke-virtual {v0, p1}, Lio/reactivex/disposables/CompositeDisposable;->delete(Lio/reactivex/disposables/Disposable;)Z
+
+    .line 2
+    iget-object p1, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->errors:Lio/reactivex/internal/util/AtomicThrowable;
+
+    invoke-virtual {p1, p2}, Lio/reactivex/internal/util/AtomicThrowable;->addThrowable(Ljava/lang/Throwable;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_33
+
+    .line 3
+    iget-boolean p1, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->delayErrors:Z
+
+    if-nez p1, :cond_1c
+
+    .line 4
+    iget-object p1, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->upstream:Lak7;
+
+    invoke-interface {p1}, Lak7;->cancel()V
+
+    .line 5
+    iget-object p1, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->set:Lio/reactivex/disposables/CompositeDisposable;
+
+    invoke-virtual {p1}, Lio/reactivex/disposables/CompositeDisposable;->dispose()V
+
+    goto :goto_2a
+
+    .line 6
+    :cond_1c
+    iget p1, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->maxConcurrency:I
+
+    const p2, 0x7fffffff
+
+    if-eq p1, p2, :cond_2a
+
+    .line 7
+    iget-object p1, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->upstream:Lak7;
+
+    const-wide/16 v0, 0x1
+
+    invoke-interface {p1, v0, v1}, Lak7;->request(J)V
+
+    .line 8
+    :cond_2a
+    :goto_2a
+    iget-object p1, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->active:Ljava/util/concurrent/atomic/AtomicInteger;
+
+    invoke-virtual {p1}, Ljava/util/concurrent/atomic/AtomicInteger;->decrementAndGet()I
+
+    .line 9
+    invoke-virtual {p0}, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->drain()V
+
+    goto :goto_36
+
+    .line 10
+    :cond_33
+    invoke-static {p2}, Lio/reactivex/plugins/RxJavaPlugins;->onError(Ljava/lang/Throwable;)V
+
+    :goto_36
+    return-void
+.end method
+
+.method public innerSuccess(Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber$InnerObserver;Ljava/lang/Object;)V
+    .registers 8
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber<",
+            "TT;TR;>.InnerObserver;TR;)V"
+        }
+    .end annotation
+
+    .line 1
+    iget-object v0, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->set:Lio/reactivex/disposables/CompositeDisposable;
+
+    invoke-virtual {v0, p1}, Lio/reactivex/disposables/CompositeDisposable;->delete(Lio/reactivex/disposables/Disposable;)Z
+
+    .line 2
+    invoke-virtual {p0}, Ljava/util/concurrent/atomic/AtomicInteger;->get()I
+
+    move-result p1
+
+    if-nez p1, :cond_7a
+
+    const/4 p1, 0x0
+
+    const/4 v0, 0x1
+
+    invoke-virtual {p0, p1, v0}, Ljava/util/concurrent/atomic/AtomicInteger;->compareAndSet(II)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_7a
+
+    .line 3
+    iget-object v1, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->active:Ljava/util/concurrent/atomic/AtomicInteger;
+
+    invoke-virtual {v1}, Ljava/util/concurrent/atomic/AtomicInteger;->decrementAndGet()I
+
+    move-result v1
+
+    if-nez v1, :cond_1c
+
+    const/4 p1, 0x1
+
+    .line 4
+    :cond_1c
+    iget-object v0, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->requested:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v0
+
+    const-wide/16 v2, 0x0
+
+    cmp-long v4, v0, v2
+
+    if-eqz v4, :cond_67
+
+    .line 5
+    iget-object v0, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->downstream:Loj7;
+
+    invoke-interface {v0, p2}, Loj7;->onNext(Ljava/lang/Object;)V
+
+    .line 6
+    iget-object p2, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->queue:Ljava/util/concurrent/atomic/AtomicReference;
+
+    invoke-virtual {p2}, Ljava/util/concurrent/atomic/AtomicReference;->get()Ljava/lang/Object;
+
+    move-result-object p2
+
+    check-cast p2, Lio/reactivex/internal/queue/SpscLinkedArrayQueue;
+
+    if-eqz p1, :cond_53
+
+    if-eqz p2, :cond_3f
+
+    .line 7
+    invoke-virtual {p2}, Lio/reactivex/internal/queue/SpscLinkedArrayQueue;->isEmpty()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_53
+
+    .line 8
+    :cond_3f
+    iget-object p1, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->errors:Lio/reactivex/internal/util/AtomicThrowable;
+
+    invoke-virtual {p1}, Lio/reactivex/internal/util/AtomicThrowable;->terminate()Ljava/lang/Throwable;
+
+    move-result-object p1
+
+    if-eqz p1, :cond_4d
+
+    .line 9
+    iget-object p2, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->downstream:Loj7;
+
+    invoke-interface {p2, p1}, Loj7;->onError(Ljava/lang/Throwable;)V
+
+    goto :goto_52
+
+    .line 10
+    :cond_4d
+    iget-object p1, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->downstream:Loj7;
+
+    invoke-interface {p1}, Loj7;->onComplete()V
+
+    :goto_52
+    return-void
+
+    .line 11
+    :cond_53
+    iget-object p1, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->requested:Ljava/util/concurrent/atomic/AtomicLong;
+
+    const-wide/16 v0, 0x1
+
+    invoke-static {p1, v0, v1}, Lio/reactivex/internal/util/BackpressureHelper;->produced(Ljava/util/concurrent/atomic/AtomicLong;J)J
+
+    .line 12
+    iget p1, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->maxConcurrency:I
+
+    const p2, 0x7fffffff
+
+    if-eq p1, p2, :cond_70
+
+    .line 13
+    iget-object p1, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->upstream:Lak7;
+
+    invoke-interface {p1, v0, v1}, Lak7;->request(J)V
+
+    goto :goto_70
+
+    .line 14
+    :cond_67
+    invoke-virtual {p0}, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->getOrCreateQueue()Lio/reactivex/internal/queue/SpscLinkedArrayQueue;
+
+    move-result-object p1
+
+    .line 15
+    monitor-enter p1
+
+    .line 16
+    :try_start_6c
+    invoke-virtual {p1, p2}, Lio/reactivex/internal/queue/SpscLinkedArrayQueue;->offer(Ljava/lang/Object;)Z
+
+    .line 17
+    monitor-exit p1
+    :try_end_70
+    .catchall {:try_start_6c .. :try_end_70} :catchall_77
+
+    .line 18
+    :cond_70
+    :goto_70
+    invoke-virtual {p0}, Ljava/util/concurrent/atomic/AtomicInteger;->decrementAndGet()I
+
+    move-result p1
+
+    if-nez p1, :cond_8f
+
+    return-void
+
+    :catchall_77
+    move-exception p2
+
+    .line 19
+    :try_start_78
+    monitor-exit p1
+    :try_end_79
+    .catchall {:try_start_78 .. :try_end_79} :catchall_77
+
+    throw p2
+
+    .line 20
+    :cond_7a
+    invoke-virtual {p0}, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->getOrCreateQueue()Lio/reactivex/internal/queue/SpscLinkedArrayQueue;
+
+    move-result-object p1
+
+    .line 21
+    monitor-enter p1
+
+    .line 22
+    :try_start_7f
+    invoke-virtual {p1, p2}, Lio/reactivex/internal/queue/SpscLinkedArrayQueue;->offer(Ljava/lang/Object;)Z
+
+    .line 23
+    monitor-exit p1
+    :try_end_83
+    .catchall {:try_start_7f .. :try_end_83} :catchall_93
+
+    .line 24
+    iget-object p1, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->active:Ljava/util/concurrent/atomic/AtomicInteger;
+
+    invoke-virtual {p1}, Ljava/util/concurrent/atomic/AtomicInteger;->decrementAndGet()I
+
+    .line 25
+    invoke-virtual {p0}, Ljava/util/concurrent/atomic/AtomicInteger;->getAndIncrement()I
+
+    move-result p1
+
+    if-eqz p1, :cond_8f
+
+    return-void
+
+    .line 26
+    :cond_8f
+    invoke-virtual {p0}, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->drainLoop()V
+
+    return-void
+
+    :catchall_93
+    move-exception p2
+
+    .line 27
+    :try_start_94
+    monitor-exit p1
+    :try_end_95
+    .catchall {:try_start_94 .. :try_end_95} :catchall_93
+
+    throw p2
+.end method
+
+.method public onComplete()V
+    .registers 2
+
+    .line 1
+    iget-object v0, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->active:Ljava/util/concurrent/atomic/AtomicInteger;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicInteger;->decrementAndGet()I
+
+    .line 2
+    invoke-virtual {p0}, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->drain()V
+
+    return-void
+.end method
+
+.method public onError(Ljava/lang/Throwable;)V
+    .registers 3
+
+    .line 1
+    iget-object v0, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->active:Ljava/util/concurrent/atomic/AtomicInteger;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicInteger;->decrementAndGet()I
+
+    .line 2
+    iget-object v0, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->errors:Lio/reactivex/internal/util/AtomicThrowable;
+
+    invoke-virtual {v0, p1}, Lio/reactivex/internal/util/AtomicThrowable;->addThrowable(Ljava/lang/Throwable;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1a
+
+    .line 3
+    iget-boolean p1, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->delayErrors:Z
+
+    if-nez p1, :cond_16
+
+    .line 4
+    iget-object p1, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->set:Lio/reactivex/disposables/CompositeDisposable;
+
+    invoke-virtual {p1}, Lio/reactivex/disposables/CompositeDisposable;->dispose()V
+
+    .line 5
+    :cond_16
+    invoke-virtual {p0}, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->drain()V
+
+    goto :goto_1d
+
+    .line 6
+    :cond_1a
+    invoke-static {p1}, Lio/reactivex/plugins/RxJavaPlugins;->onError(Ljava/lang/Throwable;)V
+
+    :goto_1d
+    return-void
+.end method
+
+.method public onNext(Ljava/lang/Object;)V
+    .registers 4
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(TT;)V"
+        }
+    .end annotation
+
+    .line 1
+    :try_start_0
+    iget-object v0, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->mapper:Lio/reactivex/functions/Function;
+
+    invoke-interface {v0, p1}, Lio/reactivex/functions/Function;->apply(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    const-string v0, "The mapper returned a null SingleSource"
+
+    invoke-static {p1, v0}, Lio/reactivex/internal/functions/ObjectHelper;->requireNonNull(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Lio/reactivex/SingleSource;
+    :try_end_e
+    .catchall {:try_start_0 .. :try_end_e} :catchall_28
+
+    .line 2
+    iget-object v0, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->active:Ljava/util/concurrent/atomic/AtomicInteger;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicInteger;->getAndIncrement()I
+
+    .line 3
+    new-instance v0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber$InnerObserver;
+
+    invoke-direct {v0, p0}, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber$InnerObserver;-><init>(Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;)V
+
+    .line 4
+    iget-boolean v1, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->cancelled:Z
+
+    if-nez v1, :cond_27
+
+    iget-object v1, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->set:Lio/reactivex/disposables/CompositeDisposable;
+
+    invoke-virtual {v1, v0}, Lio/reactivex/disposables/CompositeDisposable;->add(Lio/reactivex/disposables/Disposable;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_27
+
+    .line 5
+    invoke-interface {p1, v0}, Lio/reactivex/SingleSource;->subscribe(Lio/reactivex/SingleObserver;)V
+
+    :cond_27
+    return-void
+
+    :catchall_28
+    move-exception p1
+
+    .line 6
+    invoke-static {p1}, Lio/reactivex/exceptions/Exceptions;->throwIfFatal(Ljava/lang/Throwable;)V
+
+    .line 7
+    iget-object v0, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->upstream:Lak7;
+
+    invoke-interface {v0}, Lak7;->cancel()V
+
+    .line 8
+    invoke-virtual {p0, p1}, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->onError(Ljava/lang/Throwable;)V
+
+    return-void
+.end method
+
+.method public onSubscribe(Lak7;)V
+    .registers 4
+
+    .line 1
+    iget-object v0, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->upstream:Lak7;
+
+    invoke-static {v0, p1}, Lio/reactivex/internal/subscriptions/SubscriptionHelper;->validate(Lak7;Lak7;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_23
+
+    .line 2
+    iput-object p1, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->upstream:Lak7;
+
+    .line 3
+    iget-object v0, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->downstream:Loj7;
+
+    invoke-interface {v0, p0}, Loj7;->onSubscribe(Lak7;)V
+
+    .line 4
+    iget v0, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->maxConcurrency:I
+
+    const v1, 0x7fffffff
+
+    if-ne v0, v1, :cond_1f
+
+    const-wide v0, 0x7fffffffffffffffL
+
+    .line 5
+    invoke-interface {p1, v0, v1}, Lak7;->request(J)V
+
+    goto :goto_23
+
+    :cond_1f
+    int-to-long v0, v0
+
+    .line 6
+    invoke-interface {p1, v0, v1}, Lak7;->request(J)V
+
+    :cond_23
+    :goto_23
+    return-void
+.end method
+
+.method public request(J)V
+    .registers 4
+
+    .line 1
+    invoke-static {p1, p2}, Lio/reactivex/internal/subscriptions/SubscriptionHelper;->validate(J)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_e
+
+    .line 2
+    iget-object v0, p0, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->requested:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-static {v0, p1, p2}, Lio/reactivex/internal/util/BackpressureHelper;->add(Ljava/util/concurrent/atomic/AtomicLong;J)J
+
+    .line 3
+    invoke-virtual {p0}, Lio/reactivex/internal/operators/flowable/FlowableFlatMapSingle$FlatMapSingleSubscriber;->drain()V
+
+    :cond_e
+    return-void
+.end method

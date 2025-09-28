@@ -1,0 +1,1549 @@
+.class public final Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Landroidx/viewbinding/ViewBinding;
+
+
+# instance fields
+.field public final a:Landroid/widget/ImageView;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final aa:Lcom/kyleduo/switchbutton/SwitchButton;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final ab:Landroid/view/View;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final ac:Landroid/widget/HorizontalScrollView;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final ad:Landroid/widget/TextView;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final ae:Landroid/widget/TextView;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final af:Landroid/widget/TextView;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final ag:Landroid/widget/TextView;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final ah:Landroid/widget/TextView;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final ai:Landroid/widget/TextView;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final aj:Landroid/widget/TextView;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final ak:Landroid/widget/TextView;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final al:Landroid/widget/TextView;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final am:Landroidx/constraintlayout/widget/ConstraintLayout;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final an:Landroid/widget/TextView;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final ao:Landroid/widget/TextView;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final ap:Landroid/widget/TextView;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final aq:Landroid/widget/TextView;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final ar:Landroid/widget/ImageView;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final as:Landroid/widget/ImageView;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final at:Landroidx/appcompat/widget/LinearLayoutCompat;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final au:Landroid/widget/TextView;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final av:Lcom/kyleduo/switchbutton/SwitchButton;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final aw:Landroid/view/View;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final ax:Lcom/kyleduo/switchbutton/SwitchButton;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final ay:Landroidx/appcompat/widget/LinearLayoutCompat;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final az:Landroid/view/View;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final b:Landroidx/constraintlayout/widget/ConstraintLayout;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final ba:Landroidx/appcompat/widget/LinearLayoutCompat;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final c:Landroid/widget/ImageView;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final d:Landroid/widget/ImageView;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final e:Landroidx/constraintlayout/widget/ConstraintLayout;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final f:Landroidx/constraintlayout/widget/ConstraintLayout;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final g:Landroidx/appcompat/widget/AppCompatButton;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final h:Landroid/widget/ImageView;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final i:Lcom/kyleduo/switchbutton/SwitchButton;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final j:Landroid/widget/ImageView;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final k:Landroid/view/View;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final l:Landroidx/constraintlayout/widget/ConstraintLayout;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final m:Landroid/widget/ImageView;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final n:Landroid/widget/ImageView;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final o:Landroidx/constraintlayout/widget/ConstraintLayout;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final p:Landroidx/constraintlayout/widget/ConstraintLayout;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final q:Landroidx/constraintlayout/widget/ConstraintLayout;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final r:Landroidx/constraintlayout/widget/ConstraintLayout;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final s:Landroidx/constraintlayout/widget/ConstraintLayout;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final t:Landroidx/constraintlayout/widget/ConstraintLayout;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final u:Landroidx/constraintlayout/widget/ConstraintLayout;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final v:Landroidx/appcompat/widget/LinearLayoutCompat;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final w:Landroidx/constraintlayout/widget/ConstraintLayout;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final x:Landroidx/appcompat/widget/LinearLayoutCompat;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final y:Lcom/kyleduo/switchbutton/SwitchButton;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public final z:Landroid/view/View;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+
+# direct methods
+.method private constructor <init>(Landroidx/constraintlayout/widget/ConstraintLayout;Landroidx/appcompat/widget/AppCompatButton;Lcom/kyleduo/switchbutton/SwitchButton;Landroid/view/View;Landroidx/constraintlayout/widget/ConstraintLayout;Lcom/kyleduo/switchbutton/SwitchButton;Landroid/view/View;Landroid/widget/ImageView;Landroid/widget/ImageView;Landroid/widget/ImageView;Landroid/widget/ImageView;Landroid/widget/ImageView;Landroid/widget/ImageView;Landroid/widget/ImageView;Landroid/widget/ImageView;Landroid/widget/ImageView;Landroidx/appcompat/widget/LinearLayoutCompat;Landroidx/appcompat/widget/LinearLayoutCompat;Landroidx/appcompat/widget/LinearLayoutCompat;Landroidx/constraintlayout/widget/ConstraintLayout;Landroidx/constraintlayout/widget/ConstraintLayout;Landroidx/constraintlayout/widget/ConstraintLayout;Landroidx/constraintlayout/widget/ConstraintLayout;Landroidx/constraintlayout/widget/ConstraintLayout;Landroidx/constraintlayout/widget/ConstraintLayout;Landroidx/constraintlayout/widget/ConstraintLayout;Landroidx/constraintlayout/widget/ConstraintLayout;Landroidx/constraintlayout/widget/ConstraintLayout;Landroidx/constraintlayout/widget/ConstraintLayout;Landroidx/appcompat/widget/LinearLayoutCompat;Landroidx/constraintlayout/widget/ConstraintLayout;Landroidx/appcompat/widget/LinearLayoutCompat;Lcom/kyleduo/switchbutton/SwitchButton;Landroid/view/View;Lcom/kyleduo/switchbutton/SwitchButton;Landroid/view/View;Landroid/widget/HorizontalScrollView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Lcom/kyleduo/switchbutton/SwitchButton;Landroid/view/View;)V
+    .registers 56
+    .param p1    # Landroidx/constraintlayout/widget/ConstraintLayout;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p2    # Landroidx/appcompat/widget/AppCompatButton;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p3    # Lcom/kyleduo/switchbutton/SwitchButton;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p4    # Landroid/view/View;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p5    # Landroidx/constraintlayout/widget/ConstraintLayout;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p6    # Lcom/kyleduo/switchbutton/SwitchButton;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p7    # Landroid/view/View;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p8    # Landroid/widget/ImageView;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p9    # Landroid/widget/ImageView;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p10    # Landroid/widget/ImageView;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p11    # Landroid/widget/ImageView;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p12    # Landroid/widget/ImageView;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p13    # Landroid/widget/ImageView;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p14    # Landroid/widget/ImageView;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p15    # Landroid/widget/ImageView;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p16    # Landroid/widget/ImageView;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p17    # Landroidx/appcompat/widget/LinearLayoutCompat;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p18    # Landroidx/appcompat/widget/LinearLayoutCompat;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p19    # Landroidx/appcompat/widget/LinearLayoutCompat;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p20    # Landroidx/constraintlayout/widget/ConstraintLayout;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p21    # Landroidx/constraintlayout/widget/ConstraintLayout;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p22    # Landroidx/constraintlayout/widget/ConstraintLayout;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p23    # Landroidx/constraintlayout/widget/ConstraintLayout;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p24    # Landroidx/constraintlayout/widget/ConstraintLayout;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p25    # Landroidx/constraintlayout/widget/ConstraintLayout;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p26    # Landroidx/constraintlayout/widget/ConstraintLayout;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p27    # Landroidx/constraintlayout/widget/ConstraintLayout;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p28    # Landroidx/constraintlayout/widget/ConstraintLayout;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p29    # Landroidx/constraintlayout/widget/ConstraintLayout;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p30    # Landroidx/appcompat/widget/LinearLayoutCompat;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p31    # Landroidx/constraintlayout/widget/ConstraintLayout;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p32    # Landroidx/appcompat/widget/LinearLayoutCompat;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p33    # Lcom/kyleduo/switchbutton/SwitchButton;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p34    # Landroid/view/View;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p35    # Lcom/kyleduo/switchbutton/SwitchButton;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p36    # Landroid/view/View;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p37    # Landroid/widget/HorizontalScrollView;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p38    # Landroid/widget/TextView;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p39    # Landroid/widget/TextView;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p40    # Landroid/widget/TextView;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p41    # Landroid/widget/TextView;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p42    # Landroid/widget/TextView;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p43    # Landroid/widget/TextView;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p44    # Landroid/widget/TextView;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p45    # Landroid/widget/TextView;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p46    # Landroid/widget/TextView;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p47    # Landroid/widget/TextView;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p48    # Landroid/widget/TextView;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p49    # Landroid/widget/TextView;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p50    # Landroid/widget/TextView;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p51    # Landroid/widget/TextView;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p52    # Lcom/kyleduo/switchbutton/SwitchButton;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p53    # Landroid/view/View;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+
+    move-object v0, p0
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    move-object v1, p1
+
+    .line 2
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->am:Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    move-object v1, p2
+
+    .line 3
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->g:Landroidx/appcompat/widget/AppCompatButton;
+
+    move-object v1, p3
+
+    .line 4
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->i:Lcom/kyleduo/switchbutton/SwitchButton;
+
+    move-object v1, p4
+
+    .line 5
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->k:Landroid/view/View;
+
+    move-object v1, p5
+
+    .line 6
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->l:Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    move-object v1, p6
+
+    .line 7
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->ax:Lcom/kyleduo/switchbutton/SwitchButton;
+
+    move-object v1, p7
+
+    .line 8
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->az:Landroid/view/View;
+
+    move-object v1, p8
+
+    .line 9
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->a:Landroid/widget/ImageView;
+
+    move-object v1, p9
+
+    .line 10
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->c:Landroid/widget/ImageView;
+
+    move-object v1, p10
+
+    .line 11
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->d:Landroid/widget/ImageView;
+
+    move-object v1, p11
+
+    .line 12
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->h:Landroid/widget/ImageView;
+
+    move-object v1, p12
+
+    .line 13
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->j:Landroid/widget/ImageView;
+
+    move-object v1, p13
+
+    .line 14
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->m:Landroid/widget/ImageView;
+
+    move-object/from16 v1, p14
+
+    .line 15
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->n:Landroid/widget/ImageView;
+
+    move-object/from16 v1, p15
+
+    .line 16
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->ar:Landroid/widget/ImageView;
+
+    move-object/from16 v1, p16
+
+    .line 17
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->as:Landroid/widget/ImageView;
+
+    move-object/from16 v1, p17
+
+    .line 18
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->at:Landroidx/appcompat/widget/LinearLayoutCompat;
+
+    move-object/from16 v1, p18
+
+    .line 19
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->ay:Landroidx/appcompat/widget/LinearLayoutCompat;
+
+    move-object/from16 v1, p19
+
+    .line 20
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->ba:Landroidx/appcompat/widget/LinearLayoutCompat;
+
+    move-object/from16 v1, p20
+
+    .line 21
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->b:Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    move-object/from16 v1, p21
+
+    .line 22
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->e:Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    move-object/from16 v1, p22
+
+    .line 23
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->f:Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    move-object/from16 v1, p23
+
+    .line 24
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->o:Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    move-object/from16 v1, p24
+
+    .line 25
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->p:Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    move-object/from16 v1, p25
+
+    .line 26
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->q:Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    move-object/from16 v1, p26
+
+    .line 27
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->r:Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    move-object/from16 v1, p27
+
+    .line 28
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->s:Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    move-object/from16 v1, p28
+
+    .line 29
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->t:Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    move-object/from16 v1, p29
+
+    .line 30
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->u:Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    move-object/from16 v1, p30
+
+    .line 31
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->v:Landroidx/appcompat/widget/LinearLayoutCompat;
+
+    move-object/from16 v1, p31
+
+    .line 32
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->w:Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    move-object/from16 v1, p32
+
+    .line 33
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->x:Landroidx/appcompat/widget/LinearLayoutCompat;
+
+    move-object/from16 v1, p33
+
+    .line 34
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->y:Lcom/kyleduo/switchbutton/SwitchButton;
+
+    move-object/from16 v1, p34
+
+    .line 35
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->z:Landroid/view/View;
+
+    move-object/from16 v1, p35
+
+    .line 36
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->aa:Lcom/kyleduo/switchbutton/SwitchButton;
+
+    move-object/from16 v1, p36
+
+    .line 37
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->ab:Landroid/view/View;
+
+    move-object/from16 v1, p37
+
+    .line 38
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->ac:Landroid/widget/HorizontalScrollView;
+
+    move-object/from16 v1, p38
+
+    .line 39
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->ad:Landroid/widget/TextView;
+
+    move-object/from16 v1, p39
+
+    .line 40
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->ae:Landroid/widget/TextView;
+
+    move-object/from16 v1, p40
+
+    .line 41
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->af:Landroid/widget/TextView;
+
+    move-object/from16 v1, p41
+
+    .line 42
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->ag:Landroid/widget/TextView;
+
+    move-object/from16 v1, p42
+
+    .line 43
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->ah:Landroid/widget/TextView;
+
+    move-object/from16 v1, p43
+
+    .line 44
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->ai:Landroid/widget/TextView;
+
+    move-object/from16 v1, p44
+
+    .line 45
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->aj:Landroid/widget/TextView;
+
+    move-object/from16 v1, p45
+
+    .line 46
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->ak:Landroid/widget/TextView;
+
+    move-object/from16 v1, p46
+
+    .line 47
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->al:Landroid/widget/TextView;
+
+    move-object/from16 v1, p47
+
+    .line 48
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->an:Landroid/widget/TextView;
+
+    move-object/from16 v1, p48
+
+    .line 49
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->ao:Landroid/widget/TextView;
+
+    move-object/from16 v1, p49
+
+    .line 50
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->ap:Landroid/widget/TextView;
+
+    move-object/from16 v1, p50
+
+    .line 51
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->aq:Landroid/widget/TextView;
+
+    move-object/from16 v1, p51
+
+    .line 52
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->au:Landroid/widget/TextView;
+
+    move-object/from16 v1, p52
+
+    .line 53
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->av:Lcom/kyleduo/switchbutton/SwitchButton;
+
+    move-object/from16 v1, p53
+
+    .line 54
+    iput-object v1, v0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->aw:Landroid/view/View;
+
+    return-void
+.end method
+
+.method public static bb(Landroid/view/LayoutInflater;)Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;
+    .registers 3
+    .param p0    # Landroid/view/LayoutInflater;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+
+    const/4 v0, 0x0
+
+    const/4 v1, 0x0
+
+    .line 1
+    invoke-static {p0, v0, v1}, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->bc(Landroid/view/LayoutInflater;Landroid/view/ViewGroup;Z)Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public static bc(Landroid/view/LayoutInflater;Landroid/view/ViewGroup;Z)Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;
+    .registers 5
+    .param p0    # Landroid/view/LayoutInflater;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p1    # Landroid/view/ViewGroup;
+        .annotation build Landroidx/annotation/Nullable;
+        .end annotation
+    .end param
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+
+    const v0, 0x7f0c00c1
+
+    const/4 v1, 0x0
+
+    .line 1
+    invoke-virtual {p0, v0, p1, v1}, Landroid/view/LayoutInflater;->inflate(ILandroid/view/ViewGroup;Z)Landroid/view/View;
+
+    move-result-object p0
+
+    if-eqz p2, :cond_d
+
+    .line 2
+    invoke-virtual {p1, p0}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
+
+    .line 3
+    :cond_d
+    invoke-static {p0}, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->bd(Landroid/view/View;)Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public static bd(Landroid/view/View;)Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;
+    .registers 58
+    .param p0    # Landroid/view/View;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+
+    move-object/from16 v0, p0
+
+    const v1, 0x7f0900dc
+
+    .line 1
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object v5, v2
+
+    check-cast v5, Landroidx/appcompat/widget/AppCompatButton;
+
+    if-eqz v5, :cond_293
+
+    const v1, 0x7f090126
+
+    .line 2
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object v6, v2
+
+    check-cast v6, Lcom/kyleduo/switchbutton/SwitchButton;
+
+    if-eqz v6, :cond_293
+
+    const v1, 0x7f09012a
+
+    .line 3
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v7
+
+    if-eqz v7, :cond_293
+
+    const v1, 0x7f0901e6
+
+    .line 4
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object v8, v2
+
+    check-cast v8, Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    if-eqz v8, :cond_293
+
+    const v1, 0x7f090334
+
+    .line 5
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object v9, v2
+
+    check-cast v9, Lcom/kyleduo/switchbutton/SwitchButton;
+
+    if-eqz v9, :cond_293
+
+    const v1, 0x7f090335
+
+    .line 6
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v10
+
+    if-eqz v10, :cond_293
+
+    const v1, 0x7f090377
+
+    .line 7
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object v11, v2
+
+    check-cast v11, Landroid/widget/ImageView;
+
+    if-eqz v11, :cond_293
+
+    const v1, 0x7f090378
+
+    .line 8
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object v12, v2
+
+    check-cast v12, Landroid/widget/ImageView;
+
+    if-eqz v12, :cond_293
+
+    const v1, 0x7f090379
+
+    .line 9
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object v13, v2
+
+    check-cast v13, Landroid/widget/ImageView;
+
+    if-eqz v13, :cond_293
+
+    const v1, 0x7f09037a
+
+    .line 10
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object v14, v2
+
+    check-cast v14, Landroid/widget/ImageView;
+
+    if-eqz v14, :cond_293
+
+    const v1, 0x7f09037b
+
+    .line 11
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object v15, v2
+
+    check-cast v15, Landroid/widget/ImageView;
+
+    if-eqz v15, :cond_293
+
+    const v1, 0x7f09037c
+
+    .line 12
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object/from16 v16, v2
+
+    check-cast v16, Landroid/widget/ImageView;
+
+    if-eqz v16, :cond_293
+
+    const v1, 0x7f09037d
+
+    .line 13
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object/from16 v17, v2
+
+    check-cast v17, Landroid/widget/ImageView;
+
+    if-eqz v17, :cond_293
+
+    const v1, 0x7f09037e
+
+    .line 14
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object/from16 v18, v2
+
+    check-cast v18, Landroid/widget/ImageView;
+
+    if-eqz v18, :cond_293
+
+    const v1, 0x7f090414
+
+    .line 15
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object/from16 v19, v2
+
+    check-cast v19, Landroid/widget/ImageView;
+
+    if-eqz v19, :cond_293
+
+    const v1, 0x7f0904f3
+
+    .line 16
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object/from16 v20, v2
+
+    check-cast v20, Landroidx/appcompat/widget/LinearLayoutCompat;
+
+    if-eqz v20, :cond_293
+
+    const v1, 0x7f0904f4
+
+    .line 17
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object/from16 v21, v2
+
+    check-cast v21, Landroidx/appcompat/widget/LinearLayoutCompat;
+
+    if-eqz v21, :cond_293
+
+    const v1, 0x7f0904f5
+
+    .line 18
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object/from16 v22, v2
+
+    check-cast v22, Landroidx/appcompat/widget/LinearLayoutCompat;
+
+    if-eqz v22, :cond_293
+
+    const v1, 0x7f0904f6
+
+    .line 19
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object/from16 v23, v2
+
+    check-cast v23, Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    if-eqz v23, :cond_293
+
+    const v1, 0x7f0904f7
+
+    .line 20
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object/from16 v24, v2
+
+    check-cast v24, Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    if-eqz v24, :cond_293
+
+    const v1, 0x7f0904f8
+
+    .line 21
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object/from16 v25, v2
+
+    check-cast v25, Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    if-eqz v25, :cond_293
+
+    const v1, 0x7f0904f9
+
+    .line 22
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object/from16 v26, v2
+
+    check-cast v26, Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    if-eqz v26, :cond_293
+
+    const v1, 0x7f0904fa
+
+    .line 23
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object/from16 v27, v2
+
+    check-cast v27, Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    if-eqz v27, :cond_293
+
+    const v1, 0x7f0904fb
+
+    .line 24
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object/from16 v28, v2
+
+    check-cast v28, Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    if-eqz v28, :cond_293
+
+    const v1, 0x7f0904fc
+
+    .line 25
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object/from16 v29, v2
+
+    check-cast v29, Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    if-eqz v29, :cond_293
+
+    const v1, 0x7f0904fd
+
+    .line 26
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object/from16 v30, v2
+
+    check-cast v30, Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    if-eqz v30, :cond_293
+
+    const v1, 0x7f0904fe
+
+    .line 27
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object/from16 v31, v2
+
+    check-cast v31, Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    if-eqz v31, :cond_293
+
+    const v1, 0x7f0904ff
+
+    .line 28
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object/from16 v32, v2
+
+    check-cast v32, Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    if-eqz v32, :cond_293
+
+    const v1, 0x7f090501
+
+    .line 29
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object/from16 v33, v2
+
+    check-cast v33, Landroidx/appcompat/widget/LinearLayoutCompat;
+
+    if-eqz v33, :cond_293
+
+    const v1, 0x7f090502
+
+    .line 30
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object/from16 v34, v2
+
+    check-cast v34, Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    if-eqz v34, :cond_293
+
+    const v1, 0x7f090582
+
+    .line 31
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object/from16 v35, v2
+
+    check-cast v35, Landroidx/appcompat/widget/LinearLayoutCompat;
+
+    if-eqz v35, :cond_293
+
+    const v1, 0x7f0905d6
+
+    .line 32
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object/from16 v36, v2
+
+    check-cast v36, Lcom/kyleduo/switchbutton/SwitchButton;
+
+    if-eqz v36, :cond_293
+
+    const v1, 0x7f0905d7
+
+    .line 33
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v37
+
+    if-eqz v37, :cond_293
+
+    const v1, 0x7f090613
+
+    .line 34
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object/from16 v38, v2
+
+    check-cast v38, Lcom/kyleduo/switchbutton/SwitchButton;
+
+    if-eqz v38, :cond_293
+
+    const v1, 0x7f090617
+
+    .line 35
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v39
+
+    if-eqz v39, :cond_293
+
+    const v1, 0x7f090836
+
+    .line 36
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object/from16 v40, v2
+
+    check-cast v40, Landroid/widget/HorizontalScrollView;
+
+    if-eqz v40, :cond_293
+
+    const v1, 0x7f090888
+
+    .line 37
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object/from16 v41, v2
+
+    check-cast v41, Landroid/widget/TextView;
+
+    if-eqz v41, :cond_293
+
+    const v1, 0x7f090889
+
+    .line 38
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object/from16 v42, v2
+
+    check-cast v42, Landroid/widget/TextView;
+
+    if-eqz v42, :cond_293
+
+    const v1, 0x7f09088a
+
+    .line 39
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object/from16 v43, v2
+
+    check-cast v43, Landroid/widget/TextView;
+
+    if-eqz v43, :cond_293
+
+    const v1, 0x7f09096b
+
+    .line 40
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object/from16 v44, v2
+
+    check-cast v44, Landroid/widget/TextView;
+
+    if-eqz v44, :cond_293
+
+    const v1, 0x7f09099c
+
+    .line 41
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object/from16 v45, v2
+
+    check-cast v45, Landroid/widget/TextView;
+
+    if-eqz v45, :cond_293
+
+    const v1, 0x7f0909c8
+
+    .line 42
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object/from16 v46, v2
+
+    check-cast v46, Landroid/widget/TextView;
+
+    if-eqz v46, :cond_293
+
+    const v1, 0x7f0909fd
+
+    .line 43
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object/from16 v47, v2
+
+    check-cast v47, Landroid/widget/TextView;
+
+    if-eqz v47, :cond_293
+
+    const v1, 0x7f090a59
+
+    .line 44
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object/from16 v48, v2
+
+    check-cast v48, Landroid/widget/TextView;
+
+    if-eqz v48, :cond_293
+
+    const v1, 0x7f090a5a
+
+    .line 45
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object/from16 v49, v2
+
+    check-cast v49, Landroid/widget/TextView;
+
+    if-eqz v49, :cond_293
+
+    const v1, 0x7f090a5b
+
+    .line 46
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object/from16 v50, v2
+
+    check-cast v50, Landroid/widget/TextView;
+
+    if-eqz v50, :cond_293
+
+    const v1, 0x7f090a5c
+
+    .line 47
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object/from16 v51, v2
+
+    check-cast v51, Landroid/widget/TextView;
+
+    if-eqz v51, :cond_293
+
+    const v1, 0x7f090a5d
+
+    .line 48
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object/from16 v52, v2
+
+    check-cast v52, Landroid/widget/TextView;
+
+    if-eqz v52, :cond_293
+
+    const v1, 0x7f090a65
+
+    .line 49
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object/from16 v53, v2
+
+    check-cast v53, Landroid/widget/TextView;
+
+    if-eqz v53, :cond_293
+
+    const v1, 0x7f090aaa
+
+    .line 50
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object/from16 v54, v2
+
+    check-cast v54, Landroid/widget/TextView;
+
+    if-eqz v54, :cond_293
+
+    const v1, 0x7f090b9e
+
+    .line 51
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v2
+
+    move-object/from16 v55, v2
+
+    check-cast v55, Lcom/kyleduo/switchbutton/SwitchButton;
+
+    if-eqz v55, :cond_293
+
+    const v1, 0x7f090b9f
+
+    .line 52
+    invoke-static {v0, v1}, Landroidx/viewbinding/ViewBindings;->findChildViewById(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v56
+
+    if-eqz v56, :cond_293
+
+    .line 53
+    new-instance v1, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;
+
+    move-object v3, v1
+
+    move-object v4, v0
+
+    check-cast v4, Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    invoke-direct/range {v3 .. v56}, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;-><init>(Landroidx/constraintlayout/widget/ConstraintLayout;Landroidx/appcompat/widget/AppCompatButton;Lcom/kyleduo/switchbutton/SwitchButton;Landroid/view/View;Landroidx/constraintlayout/widget/ConstraintLayout;Lcom/kyleduo/switchbutton/SwitchButton;Landroid/view/View;Landroid/widget/ImageView;Landroid/widget/ImageView;Landroid/widget/ImageView;Landroid/widget/ImageView;Landroid/widget/ImageView;Landroid/widget/ImageView;Landroid/widget/ImageView;Landroid/widget/ImageView;Landroid/widget/ImageView;Landroidx/appcompat/widget/LinearLayoutCompat;Landroidx/appcompat/widget/LinearLayoutCompat;Landroidx/appcompat/widget/LinearLayoutCompat;Landroidx/constraintlayout/widget/ConstraintLayout;Landroidx/constraintlayout/widget/ConstraintLayout;Landroidx/constraintlayout/widget/ConstraintLayout;Landroidx/constraintlayout/widget/ConstraintLayout;Landroidx/constraintlayout/widget/ConstraintLayout;Landroidx/constraintlayout/widget/ConstraintLayout;Landroidx/constraintlayout/widget/ConstraintLayout;Landroidx/constraintlayout/widget/ConstraintLayout;Landroidx/constraintlayout/widget/ConstraintLayout;Landroidx/constraintlayout/widget/ConstraintLayout;Landroidx/appcompat/widget/LinearLayoutCompat;Landroidx/constraintlayout/widget/ConstraintLayout;Landroidx/appcompat/widget/LinearLayoutCompat;Lcom/kyleduo/switchbutton/SwitchButton;Landroid/view/View;Lcom/kyleduo/switchbutton/SwitchButton;Landroid/view/View;Landroid/widget/HorizontalScrollView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Lcom/kyleduo/switchbutton/SwitchButton;Landroid/view/View;)V
+
+    return-object v1
+
+    .line 54
+    :cond_293
+    invoke-virtual/range {p0 .. p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getResourceName(I)Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 55
+    new-instance v1, Ljava/lang/NullPointerException;
+
+    const-string v2, "Missing required view with ID: "
+
+    invoke-virtual {v2, v0}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-direct {v1, v0}, Ljava/lang/NullPointerException;-><init>(Ljava/lang/String;)V
+
+    throw v1
+.end method
+
+
+# virtual methods
+.method public be()Landroidx/constraintlayout/widget/ConstraintLayout;
+    .registers 2
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+
+    .line 1
+    iget-object v0, p0, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->am:Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    return-object v0
+.end method
+
+.method public bridge synthetic getRoot()Landroid/view/View;
+    .registers 2
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+
+    .line 1
+    invoke-virtual {p0}, Lcom/vmos/pro/databinding/DialogFloatBallTab1Binding;->be()Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    move-result-object v0
+
+    return-object v0
+.end method

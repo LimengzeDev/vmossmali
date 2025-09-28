@@ -1,0 +1,98 @@
+.class public Lcom/vmos/pro/modules/bbs2/detail/l;
+.super Lgl0;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/vmos/pro/modules/bbs2/detail/h;->ac(Landroid/content/Context;)V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1
+    name = null
+.end annotation
+
+
+# instance fields
+.field public final synthetic a:Lcom/vmos/pro/modules/bbs2/detail/h;
+
+
+# direct methods
+.method public constructor <init>(Lcom/vmos/pro/modules/bbs2/detail/h;)V
+    .registers 2
+
+    .line 1
+    iput-object p1, p0, Lcom/vmos/pro/modules/bbs2/detail/l;->a:Lcom/vmos/pro/modules/bbs2/detail/h;
+
+    invoke-direct {p0}, Lgl0;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public onTextChanged(Ljava/lang/CharSequence;III)V
+    .registers 5
+
+    .line 1
+    invoke-interface {p1}, Ljava/lang/CharSequence;->length()I
+
+    move-result p2
+
+    const/16 p3, 0x64
+
+    if-le p2, p3, :cond_12
+
+    .line 2
+    iget-object p2, p0, Lcom/vmos/pro/modules/bbs2/detail/l;->a:Lcom/vmos/pro/modules/bbs2/detail/h;
+
+    iget-object p2, p2, Lcom/vmos/pro/modules/bbs2/detail/h;->m:Landroid/widget/TextView;
+
+    const/high16 p3, -0x10000
+
+    invoke-virtual {p2, p3}, Landroid/widget/TextView;->setTextColor(I)V
+
+    goto :goto_1f
+
+    .line 3
+    :cond_12
+    iget-object p2, p0, Lcom/vmos/pro/modules/bbs2/detail/l;->a:Lcom/vmos/pro/modules/bbs2/detail/h;
+
+    iget-object p2, p2, Lcom/vmos/pro/modules/bbs2/detail/h;->m:Landroid/widget/TextView;
+
+    const-string p3, "#C8C9CC"
+
+    invoke-static {p3}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
+
+    move-result p3
+
+    invoke-virtual {p2, p3}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 4
+    :goto_1f
+    iget-object p2, p0, Lcom/vmos/pro/modules/bbs2/detail/l;->a:Lcom/vmos/pro/modules/bbs2/detail/h;
+
+    iget-object p2, p2, Lcom/vmos/pro/modules/bbs2/detail/h;->m:Landroid/widget/TextView;
+
+    new-instance p3, Ljava/lang/StringBuilder;
+
+    invoke-direct {p3}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-interface {p1}, Ljava/lang/CharSequence;->length()I
+
+    move-result p1
+
+    invoke-virtual {p3, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string p1, "/100"
+
+    invoke-virtual {p3, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {p2, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    return-void
+.end method

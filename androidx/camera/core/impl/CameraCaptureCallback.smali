@@ -1,0 +1,47 @@
+.class public abstract Landroidx/camera/core/impl/CameraCaptureCallback;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation build Landroidx/annotation/RequiresApi;
+    value = 0x15
+.end annotation
+
+
+# direct methods
+.method public constructor <init>()V
+    .registers 1
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public onCaptureCancelled()V
+    .registers 1
+
+    return-void
+.end method
+
+.method public onCaptureCompleted(Landroidx/camera/core/impl/CameraCaptureResult;)V
+    .registers 2
+    .param p1    # Landroidx/camera/core/impl/CameraCaptureResult;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+
+    return-void
+.end method
+
+.method public onCaptureFailed(Landroidx/camera/core/impl/CameraCaptureFailure;)V
+    .registers 2
+    .param p1    # Landroidx/camera/core/impl/CameraCaptureFailure;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+
+    return-void
+.end method

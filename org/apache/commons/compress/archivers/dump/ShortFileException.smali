@@ -1,0 +1,19 @@
+.class public Lorg/apache/commons/compress/archivers/dump/ShortFileException;
+.super Lorg/apache/commons/compress/archivers/dump/DumpArchiveException;
+
+
+# static fields
+.field private static final serialVersionUID:J = 0x1L
+
+
+# direct methods
+.method public constructor <init>()V
+    .registers 2
+
+    const-string v0, "unexpected EOF"
+
+    .line 1
+    invoke-direct {p0, v0}, Lorg/apache/commons/compress/archivers/dump/DumpArchiveException;-><init>(Ljava/lang/String;)V
+
+    return-void
+.end method

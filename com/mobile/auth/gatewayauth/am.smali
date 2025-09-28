@@ -1,0 +1,106 @@
+.class public Lcom/mobile/auth/gatewayauth/am;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/mobile/auth/gatewayauth/TokenResultListener;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/mobile/auth/gatewayauth/PhoneNumberAuthHelperProxy;->justPreVerify(JLcom/mobile/auth/gatewayauth/PreLoginResultListener;)V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1
+    name = null
+.end annotation
+
+
+# instance fields
+.field public final synthetic a:Ljava/lang/String;
+
+.field public final synthetic b:Lcom/mobile/auth/gatewayauth/PhoneNumberAuthHelperProxy;
+
+.field public final synthetic c:Lcom/mobile/auth/gatewayauth/PreLoginResultListener;
+
+
+# direct methods
+.method public constructor <init>(Lcom/mobile/auth/gatewayauth/PhoneNumberAuthHelperProxy;Lcom/mobile/auth/gatewayauth/PreLoginResultListener;Ljava/lang/String;)V
+    .registers 4
+
+    iput-object p1, p0, Lcom/mobile/auth/gatewayauth/am;->b:Lcom/mobile/auth/gatewayauth/PhoneNumberAuthHelperProxy;
+
+    iput-object p2, p0, Lcom/mobile/auth/gatewayauth/am;->c:Lcom/mobile/auth/gatewayauth/PreLoginResultListener;
+
+    iput-object p3, p0, Lcom/mobile/auth/gatewayauth/am;->a:Ljava/lang/String;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public onTokenFailed(Ljava/lang/String;)V
+    .registers 4
+
+    :try_start_0
+    iget-object v0, p0, Lcom/mobile/auth/gatewayauth/am;->c:Lcom/mobile/auth/gatewayauth/PreLoginResultListener;
+
+    iget-object v1, p0, Lcom/mobile/auth/gatewayauth/am;->a:Ljava/lang/String;
+
+    invoke-interface {v0, v1, p1}, Lcom/mobile/auth/gatewayauth/PreLoginResultListener;->onTokenFailed(Ljava/lang/String;Ljava/lang/String;)V
+    :try_end_7
+    .catchall {:try_start_0 .. :try_end_7} :catchall_8
+
+    return-void
+
+    :catchall_8
+    move-exception p1
+
+    :try_start_9
+    invoke-static {p1}, Lft1;->a(Ljava/lang/Throwable;)V
+    :try_end_c
+    .catchall {:try_start_9 .. :try_end_c} :catchall_d
+
+    return-void
+
+    :catchall_d
+    move-exception p1
+
+    invoke-static {p1}, Lft1;->a(Ljava/lang/Throwable;)V
+
+    return-void
+.end method
+
+.method public onTokenSuccess(Ljava/lang/String;)V
+    .registers 3
+
+    :try_start_0
+    iget-object p1, p0, Lcom/mobile/auth/gatewayauth/am;->c:Lcom/mobile/auth/gatewayauth/PreLoginResultListener;
+
+    iget-object v0, p0, Lcom/mobile/auth/gatewayauth/am;->a:Ljava/lang/String;
+
+    invoke-interface {p1, v0}, Lcom/mobile/auth/gatewayauth/PreLoginResultListener;->onTokenSuccess(Ljava/lang/String;)V
+    :try_end_7
+    .catchall {:try_start_0 .. :try_end_7} :catchall_8
+
+    return-void
+
+    :catchall_8
+    move-exception p1
+
+    :try_start_9
+    invoke-static {p1}, Lft1;->a(Ljava/lang/Throwable;)V
+    :try_end_c
+    .catchall {:try_start_9 .. :try_end_c} :catchall_d
+
+    return-void
+
+    :catchall_d
+    move-exception p1
+
+    invoke-static {p1}, Lft1;->a(Ljava/lang/Throwable;)V
+
+    return-void
+.end method

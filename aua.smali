@@ -1,0 +1,203 @@
+.class public Laua;
+.super Leyw;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Ldo6;->p([Lkh1;II)Lug1;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1
+    name = null
+.end annotation
+
+
+# instance fields
+.field public final synthetic a:[I
+
+.field public final synthetic b:Ldo6;
+
+.field public final synthetic c:I
+
+
+# direct methods
+.method public constructor <init>(Ldo6;I[I)V
+    .registers 4
+
+    iput-object p1, p0, Laua;->b:Ldo6;
+
+    iput p2, p0, Laua;->c:I
+
+    iput-object p3, p0, Laua;->a:[I
+
+    invoke-direct {p0}, Leyw;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public d(I)Lkh1;
+    .registers 8
+
+    invoke-static {}, Loi4;->b()[I
+
+    move-result-object v0
+
+    invoke-static {}, Loi4;->b()[I
+
+    move-result-object v1
+
+    const/4 v2, 0x5
+
+    mul-int/lit8 p1, p1, 0x5
+
+    mul-int/lit8 p1, p1, 0x2
+
+    const/4 v3, 0x0
+
+    :goto_e
+    if-ge v3, v2, :cond_22
+
+    iget-object v4, p0, Laua;->a:[I
+
+    add-int v5, p1, v3
+
+    aget v5, v4, v5
+
+    aput v5, v0, v3
+
+    add-int/lit8 v5, p1, 0x5
+
+    add-int/2addr v5, v3
+
+    aget v4, v4, v5
+
+    aput v4, v1, v3
+
+    add-int/lit8 v3, v3, 0x1
+
+    goto :goto_e
+
+    :cond_22
+    invoke-virtual {p0, v0, v1}, Laua;->e([I[I)Lkh1;
+
+    move-result-object p1
+
+    return-object p1
+.end method
+
+.method public final e([I[I)Lkh1;
+    .registers 5
+
+    iget-object v0, p0, Laua;->b:Ldo6;
+
+    new-instance v1, Lfo6;
+
+    invoke-direct {v1, p1}, Lfo6;-><init>([I)V
+
+    new-instance p1, Lfo6;
+
+    invoke-direct {p1, p2}, Lfo6;-><init>([I)V
+
+    invoke-static {}, Ldo6;->e()[Lag1;
+
+    move-result-object p2
+
+    invoke-virtual {v0, v1, p1, p2}, Ldo6;->g(Lag1;Lag1;[Lag1;)Lkh1;
+
+    move-result-object p1
+
+    return-object p1
+.end method
+
+.method public f(I)Lkh1;
+    .registers 12
+
+    invoke-static {}, Loi4;->b()[I
+
+    move-result-object v0
+
+    invoke-static {}, Loi4;->b()[I
+
+    move-result-object v1
+
+    const/4 v2, 0x0
+
+    const/4 v3, 0x0
+
+    const/4 v4, 0x0
+
+    :goto_b
+    iget v5, p0, Laua;->c:I
+
+    if-ge v3, v5, :cond_38
+
+    xor-int v5, v3, p1
+
+    add-int/lit8 v5, v5, -0x1
+
+    shr-int/lit8 v5, v5, 0x1f
+
+    const/4 v6, 0x0
+
+    :goto_16
+    const/4 v7, 0x5
+
+    if-ge v6, v7, :cond_33
+
+    aget v7, v0, v6
+
+    iget-object v8, p0, Laua;->a:[I
+
+    add-int v9, v4, v6
+
+    aget v9, v8, v9
+
+    and-int/2addr v9, v5
+
+    xor-int/2addr v7, v9
+
+    aput v7, v0, v6
+
+    aget v7, v1, v6
+
+    add-int/lit8 v9, v4, 0x5
+
+    add-int/2addr v9, v6
+
+    aget v8, v8, v9
+
+    and-int/2addr v8, v5
+
+    xor-int/2addr v7, v8
+
+    aput v7, v1, v6
+
+    add-int/lit8 v6, v6, 0x1
+
+    goto :goto_16
+
+    :cond_33
+    add-int/lit8 v4, v4, 0xa
+
+    add-int/lit8 v3, v3, 0x1
+
+    goto :goto_b
+
+    :cond_38
+    invoke-virtual {p0, v0, v1}, Laua;->e([I[I)Lkh1;
+
+    move-result-object p1
+
+    return-object p1
+.end method
+
+.method public getSize()I
+    .registers 2
+
+    iget v0, p0, Laua;->c:I
+
+    return v0
+.end method

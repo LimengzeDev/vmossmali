@@ -1,0 +1,46 @@
+.class public abstract Landroidx/camera/core/impl/Identifier;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation build Landroidx/annotation/RequiresApi;
+    value = 0x15
+.end annotation
+
+.annotation build Lcom/google/auto/value/AutoValue;
+.end annotation
+
+
+# direct methods
+.method public constructor <init>()V
+    .registers 1
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+.method public static create(Ljava/lang/Object;)Landroidx/camera/core/impl/Identifier;
+    .registers 2
+    .param p0    # Ljava/lang/Object;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+
+    .line 1
+    new-instance v0, Landroidx/camera/core/impl/AutoValue_Identifier;
+
+    invoke-direct {v0, p0}, Landroidx/camera/core/impl/AutoValue_Identifier;-><init>(Ljava/lang/Object;)V
+
+    return-object v0
+.end method
+
+
+# virtual methods
+.method public abstract getValue()Ljava/lang/Object;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end method

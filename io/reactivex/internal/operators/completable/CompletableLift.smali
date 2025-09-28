@@ -1,0 +1,67 @@
+.class public final Lio/reactivex/internal/operators/completable/CompletableLift;
+.super Lio/reactivex/Completable;
+
+
+# instance fields
+.field public final onLift:Lio/reactivex/CompletableOperator;
+
+.field public final source:Lio/reactivex/CompletableSource;
+
+
+# direct methods
+.method public constructor <init>(Lio/reactivex/CompletableSource;Lio/reactivex/CompletableOperator;)V
+    .registers 3
+
+    .line 1
+    invoke-direct {p0}, Lio/reactivex/Completable;-><init>()V
+
+    .line 2
+    iput-object p1, p0, Lio/reactivex/internal/operators/completable/CompletableLift;->source:Lio/reactivex/CompletableSource;
+
+    .line 3
+    iput-object p2, p0, Lio/reactivex/internal/operators/completable/CompletableLift;->onLift:Lio/reactivex/CompletableOperator;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public subscribeActual(Lio/reactivex/CompletableObserver;)V
+    .registers 3
+
+    .line 1
+    :try_start_0
+    iget-object v0, p0, Lio/reactivex/internal/operators/completable/CompletableLift;->onLift:Lio/reactivex/CompletableOperator;
+
+    invoke-interface {v0, p1}, Lio/reactivex/CompletableOperator;->apply(Lio/reactivex/CompletableObserver;)Lio/reactivex/CompletableObserver;
+
+    move-result-object p1
+
+    .line 2
+    iget-object v0, p0, Lio/reactivex/internal/operators/completable/CompletableLift;->source:Lio/reactivex/CompletableSource;
+
+    invoke-interface {v0, p1}, Lio/reactivex/CompletableSource;->subscribe(Lio/reactivex/CompletableObserver;)V
+    :try_end_b
+    .catch Ljava/lang/NullPointerException; {:try_start_0 .. :try_end_b} :catch_14
+    .catchall {:try_start_0 .. :try_end_b} :catchall_c
+
+    goto :goto_13
+
+    :catchall_c
+    move-exception p1
+
+    .line 3
+    invoke-static {p1}, Lio/reactivex/exceptions/Exceptions;->throwIfFatal(Ljava/lang/Throwable;)V
+
+    .line 4
+    invoke-static {p1}, Lio/reactivex/plugins/RxJavaPlugins;->onError(Ljava/lang/Throwable;)V
+
+    :goto_13
+    return-void
+
+    :catch_14
+    move-exception p1
+
+    .line 5
+    throw p1
+.end method

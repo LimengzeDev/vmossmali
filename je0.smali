@@ -1,0 +1,168 @@
+.class public abstract Lje0;
+.super Ldh3;
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lje0$d;,
+        Lje0$e;,
+        Lje0$b;,
+        Lje0$a;
+    }
+.end annotation
+
+
+# static fields
+.field public static final f:Z
+
+
+# direct methods
+.method public static constructor <clinit>()V
+    .registers 2
+
+    const-string v0, "io.netty.handler.ssl.conscrypt.useBufferAllocator"
+
+    const/4 v1, 0x1
+
+    .line 1
+    invoke-static {v0, v1}, Lbm7;->d(Ljava/lang/String;Z)Z
+
+    move-result v0
+
+    sput-boolean v0, Lje0;->f:Z
+
+    return-void
+.end method
+
+.method private constructor <init>(Ljavax/net/ssl/SSLEngine;Ldj;Ljava/util/List;)V
+    .registers 5
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljavax/net/ssl/SSLEngine;",
+            "Ldj;",
+            "Ljava/util/List<",
+            "Ljava/lang/String;",
+            ">;)V"
+        }
+    .end annotation
+
+    .line 2
+    invoke-direct {p0, p1}, Ldh3;-><init>(Ljavax/net/ssl/SSLEngine;)V
+
+    .line 3
+    sget-boolean v0, Lje0;->f:Z
+
+    if-eqz v0, :cond_f
+
+    .line 4
+    new-instance v0, Lje0$e;
+
+    invoke-direct {v0, p2}, Lje0$e;-><init>(Ldj;)V
+
+    invoke-static {p1, v0}, Lorg/conscrypt/Conscrypt;->setBufferAllocator(Ljavax/net/ssl/SSLEngine;Lorg/conscrypt/BufferAllocator;)V
+
+    :cond_f
+    const/4 p2, 0x0
+
+    new-array p2, p2, [Ljava/lang/String;
+
+    .line 5
+    invoke-interface {p3, p2}, Ljava/util/List;->toArray([Ljava/lang/Object;)[Ljava/lang/Object;
+
+    move-result-object p2
+
+    check-cast p2, [Ljava/lang/String;
+
+    invoke-static {p1, p2}, Lorg/conscrypt/Conscrypt;->setApplicationProtocols(Ljavax/net/ssl/SSLEngine;[Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method public synthetic constructor <init>(Ljavax/net/ssl/SSLEngine;Ldj;Ljava/util/List;Lje0$c;)V
+    .registers 5
+
+    .line 1
+    invoke-direct {p0, p1, p2, p3}, Lje0;-><init>(Ljavax/net/ssl/SSLEngine;Ldj;Ljava/util/List;)V
+
+    return-void
+.end method
+
+.method public static g(Ljavax/net/ssl/SSLEngine;Ldj;Lvg3;)Lje0;
+    .registers 4
+
+    .line 1
+    new-instance v0, Lje0$a;
+
+    invoke-direct {v0, p0, p1, p2}, Lje0$a;-><init>(Ljavax/net/ssl/SSLEngine;Ldj;Lvg3;)V
+
+    return-object v0
+.end method
+
+.method public static h(Ljavax/net/ssl/SSLEngine;Ldj;Lvg3;)Lje0;
+    .registers 4
+
+    .line 1
+    new-instance v0, Lje0$b;
+
+    invoke-direct {v0, p0, p1, p2}, Lje0$b;-><init>(Ljavax/net/ssl/SSLEngine;Ldj;Lvg3;)V
+
+    return-object v0
+.end method
+
+
+# virtual methods
+.method public final i(II)I
+    .registers 7
+
+    .line 1
+    invoke-virtual {p0}, Ldh3;->e()Ljavax/net/ssl/SSLEngine;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lorg/conscrypt/Conscrypt;->maxSealOverhead(Ljavax/net/ssl/SSLEngine;)I
+
+    move-result v0
+
+    int-to-long v0, v0
+
+    int-to-long v2, p2
+
+    mul-long v0, v0, v2
+
+    int-to-long p1, p1
+
+    add-long/2addr p1, v0
+
+    const-wide/32 v0, 0x7fffffff
+
+    .line 2
+    invoke-static {v0, v1, p1, p2}, Ljava/lang/Math;->min(JJ)J
+
+    move-result-wide p1
+
+    long-to-int p2, p1
+
+    return p2
+.end method
+
+.method public final j([Ljava/nio/ByteBuffer;[Ljava/nio/ByteBuffer;)Ljavax/net/ssl/SSLEngineResult;
+    .registers 4
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljavax/net/ssl/SSLException;
+        }
+    .end annotation
+
+    .line 1
+    invoke-virtual {p0}, Ldh3;->e()Ljavax/net/ssl/SSLEngine;
+
+    move-result-object v0
+
+    invoke-static {v0, p1, p2}, Lorg/conscrypt/Conscrypt;->unwrap(Ljavax/net/ssl/SSLEngine;[Ljava/nio/ByteBuffer;[Ljava/nio/ByteBuffer;)Ljavax/net/ssl/SSLEngineResult;
+
+    move-result-object p1
+
+    return-object p1
+.end method

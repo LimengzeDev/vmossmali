@@ -1,0 +1,1386 @@
+.class public final Lxi3;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lxi3$c;,
+        Lxi3$a;,
+        Lxi3$b;
+    }
+.end annotation
+
+
+# static fields
+.field public static final a:[Ljava/lang/reflect/Type;
+
+
+# direct methods
+.method public static constructor <clinit>()V
+    .registers 1
+
+    const/4 v0, 0x0
+
+    new-array v0, v0, [Ljava/lang/reflect/Type;
+
+    sput-object v0, Lxi3;->a:[Ljava/lang/reflect/Type;
+
+    return-void
+.end method
+
+.method private constructor <init>()V
+    .registers 2
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    new-instance v0, Ljava/lang/UnsupportedOperationException;
+
+    invoke-direct {v0}, Ljava/lang/UnsupportedOperationException;-><init>()V
+
+    throw v0
+.end method
+
+.method public static b(Ljava/lang/reflect/Type;Ljava/lang/Class;)Ljava/lang/reflect/Type;
+    .registers 3
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/reflect/Type;",
+            "Ljava/lang/Class<",
+            "*>;)",
+            "Ljava/lang/reflect/Type;"
+        }
+    .end annotation
+
+    const-class v0, Ljava/util/Collection;
+
+    invoke-static {p0, p1, v0}, Lxi3;->j(Ljava/lang/reflect/Type;Ljava/lang/Class;Ljava/lang/Class;)Ljava/lang/reflect/Type;
+
+    move-result-object p0
+
+    instance-of p1, p0, Ljava/lang/reflect/WildcardType;
+
+    const/4 v0, 0x0
+
+    if-eqz p1, :cond_13
+
+    check-cast p0, Ljava/lang/reflect/WildcardType;
+
+    invoke-interface {p0}, Ljava/lang/reflect/WildcardType;->getUpperBounds()[Ljava/lang/reflect/Type;
+
+    move-result-object p0
+
+    aget-object p0, p0, v0
+
+    :cond_13
+    instance-of p1, p0, Ljava/lang/reflect/ParameterizedType;
+
+    if-eqz p1, :cond_20
+
+    check-cast p0, Ljava/lang/reflect/ParameterizedType;
+
+    invoke-interface {p0}, Ljava/lang/reflect/ParameterizedType;->getActualTypeArguments()[Ljava/lang/reflect/Type;
+
+    move-result-object p0
+
+    aget-object p0, p0, v0
+
+    return-object p0
+
+    :cond_20
+    const-class p0, Ljava/lang/Object;
+
+    return-object p0
+.end method
+
+.method public static c(Ljava/lang/reflect/Type;)Ljava/lang/reflect/WildcardType;
+    .registers 5
+
+    instance-of v0, p0, Ljava/lang/reflect/WildcardType;
+
+    const/4 v1, 0x0
+
+    const/4 v2, 0x1
+
+    if-eqz v0, :cond_d
+
+    check-cast p0, Ljava/lang/reflect/WildcardType;
+
+    invoke-interface {p0}, Ljava/lang/reflect/WildcardType;->getLowerBounds()[Ljava/lang/reflect/Type;
+
+    move-result-object p0
+
+    goto :goto_12
+
+    :cond_d
+    new-array v0, v2, [Ljava/lang/reflect/Type;
+
+    aput-object p0, v0, v1
+
+    move-object p0, v0
+
+    :goto_12
+    new-instance v0, Lxi3$c;
+
+    new-array v2, v2, [Ljava/lang/reflect/Type;
+
+    const-class v3, Ljava/lang/Object;
+
+    aput-object v3, v2, v1
+
+    invoke-direct {v0, v2, p0}, Lxi3$c;-><init>([Ljava/lang/reflect/Type;[Ljava/lang/reflect/Type;)V
+
+    return-object v0
+.end method
+
+.method public static d(Ljava/lang/reflect/Type;Ljava/lang/Class;Ljava/lang/Class;)Ljava/lang/reflect/Type;
+    .registers 7
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/reflect/Type;",
+            "Ljava/lang/Class<",
+            "*>;",
+            "Ljava/lang/Class<",
+            "*>;)",
+            "Ljava/lang/reflect/Type;"
+        }
+    .end annotation
+
+    :goto_0
+    if-ne p2, p1, :cond_3
+
+    return-object p0
+
+    :cond_3
+    invoke-virtual {p2}, Ljava/lang/Class;->isInterface()Z
+
+    move-result p0
+
+    if-eqz p0, :cond_30
+
+    invoke-virtual {p1}, Ljava/lang/Class;->getInterfaces()[Ljava/lang/Class;
+
+    move-result-object p0
+
+    const/4 v0, 0x0
+
+    array-length v1, p0
+
+    :goto_f
+    if-ge v0, v1, :cond_30
+
+    aget-object v2, p0, v0
+
+    if-ne v2, p2, :cond_1c
+
+    invoke-virtual {p1}, Ljava/lang/Class;->getGenericInterfaces()[Ljava/lang/reflect/Type;
+
+    move-result-object p0
+
+    aget-object p0, p0, v0
+
+    return-object p0
+
+    :cond_1c
+    aget-object v2, p0, v0
+
+    invoke-virtual {p2, v2}, Ljava/lang/Class;->isAssignableFrom(Ljava/lang/Class;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_2d
+
+    invoke-virtual {p1}, Ljava/lang/Class;->getGenericInterfaces()[Ljava/lang/reflect/Type;
+
+    move-result-object p1
+
+    aget-object p1, p1, v0
+
+    aget-object p0, p0, v0
+
+    goto :goto_4f
+
+    :cond_2d
+    add-int/lit8 v0, v0, 0x1
+
+    goto :goto_f
+
+    :cond_30
+    invoke-virtual {p1}, Ljava/lang/Class;->isInterface()Z
+
+    move-result p0
+
+    if-nez p0, :cond_55
+
+    :goto_36
+    const-class p0, Ljava/lang/Object;
+
+    if-eq p1, p0, :cond_55
+
+    invoke-virtual {p1}, Ljava/lang/Class;->getSuperclass()Ljava/lang/Class;
+
+    move-result-object p0
+
+    if-ne p0, p2, :cond_45
+
+    invoke-virtual {p1}, Ljava/lang/Class;->getGenericSuperclass()Ljava/lang/reflect/Type;
+
+    move-result-object p0
+
+    return-object p0
+
+    :cond_45
+    invoke-virtual {p2, p0}, Ljava/lang/Class;->isAssignableFrom(Ljava/lang/Class;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_53
+
+    invoke-virtual {p1}, Ljava/lang/Class;->getGenericSuperclass()Ljava/lang/reflect/Type;
+
+    move-result-object p1
+
+    :goto_4f
+    move-object v3, p1
+
+    move-object p1, p0
+
+    move-object p0, v3
+
+    goto :goto_0
+
+    :cond_53
+    move-object p1, p0
+
+    goto :goto_36
+
+    :cond_55
+    return-object p2
+.end method
+
+.method public static e(Ljava/lang/reflect/Type;)Ljava/lang/String;
+    .registers 2
+
+    instance-of v0, p0, Ljava/lang/Class;
+
+    if-eqz v0, :cond_b
+
+    check-cast p0, Ljava/lang/Class;
+
+    invoke-virtual {p0}, Ljava/lang/Class;->getName()Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :cond_b
+    invoke-virtual {p0}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public static f(Ljava/lang/reflect/Type;Ljava/lang/Class;)[Ljava/lang/reflect/Type;
+    .registers 8
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/reflect/Type;",
+            "Ljava/lang/Class<",
+            "*>;)[",
+            "Ljava/lang/reflect/Type;"
+        }
+    .end annotation
+
+    const-class v0, Ljava/lang/Object;
+
+    const-class v1, Ljava/lang/String;
+
+    const-class v2, Ljava/util/Properties;
+
+    const/4 v3, 0x1
+
+    const/4 v4, 0x0
+
+    const/4 v5, 0x2
+
+    if-ne p0, v2, :cond_12
+
+    new-array p0, v5, [Ljava/lang/reflect/Type;
+
+    aput-object v1, p0, v4
+
+    aput-object v1, p0, v3
+
+    return-object p0
+
+    :cond_12
+    const-class v1, Ljava/util/Map;
+
+    invoke-static {p0, p1, v1}, Lxi3;->j(Ljava/lang/reflect/Type;Ljava/lang/Class;Ljava/lang/Class;)Ljava/lang/reflect/Type;
+
+    move-result-object p0
+
+    instance-of p1, p0, Ljava/lang/reflect/ParameterizedType;
+
+    if-eqz p1, :cond_23
+
+    check-cast p0, Ljava/lang/reflect/ParameterizedType;
+
+    invoke-interface {p0}, Ljava/lang/reflect/ParameterizedType;->getActualTypeArguments()[Ljava/lang/reflect/Type;
+
+    move-result-object p0
+
+    return-object p0
+
+    :cond_23
+    new-array p0, v5, [Ljava/lang/reflect/Type;
+
+    aput-object v0, p0, v4
+
+    aput-object v0, p0, v3
+
+    return-object p0
+.end method
+
+.method public static g(Ljava/lang/reflect/Type;)Ljava/lang/reflect/Type;
+    .registers 4
+
+    instance-of v0, p0, Ljava/lang/Class;
+
+    if-eqz v0, :cond_1b
+
+    check-cast p0, Ljava/lang/Class;
+
+    invoke-virtual {p0}, Ljava/lang/Class;->isArray()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1a
+
+    new-instance v0, Lxi3$a;
+
+    invoke-virtual {p0}, Ljava/lang/Class;->getComponentType()Ljava/lang/Class;
+
+    move-result-object p0
+
+    invoke-static {p0}, Lxi3;->g(Ljava/lang/reflect/Type;)Ljava/lang/reflect/Type;
+
+    move-result-object p0
+
+    invoke-direct {v0, p0}, Lxi3$a;-><init>(Ljava/lang/reflect/Type;)V
+
+    move-object p0, v0
+
+    :cond_1a
+    return-object p0
+
+    :cond_1b
+    instance-of v0, p0, Ljava/lang/reflect/ParameterizedType;
+
+    if-eqz v0, :cond_33
+
+    check-cast p0, Ljava/lang/reflect/ParameterizedType;
+
+    new-instance v0, Lxi3$b;
+
+    invoke-interface {p0}, Ljava/lang/reflect/ParameterizedType;->getOwnerType()Ljava/lang/reflect/Type;
+
+    move-result-object v1
+
+    invoke-interface {p0}, Ljava/lang/reflect/ParameterizedType;->getRawType()Ljava/lang/reflect/Type;
+
+    move-result-object v2
+
+    invoke-interface {p0}, Ljava/lang/reflect/ParameterizedType;->getActualTypeArguments()[Ljava/lang/reflect/Type;
+
+    move-result-object p0
+
+    invoke-direct {v0, v1, v2, p0}, Lxi3$b;-><init>(Ljava/lang/reflect/Type;Ljava/lang/reflect/Type;[Ljava/lang/reflect/Type;)V
+
+    return-object v0
+
+    :cond_33
+    instance-of v0, p0, Ljava/lang/reflect/GenericArrayType;
+
+    if-eqz v0, :cond_43
+
+    check-cast p0, Ljava/lang/reflect/GenericArrayType;
+
+    new-instance v0, Lxi3$a;
+
+    invoke-interface {p0}, Ljava/lang/reflect/GenericArrayType;->getGenericComponentType()Ljava/lang/reflect/Type;
+
+    move-result-object p0
+
+    invoke-direct {v0, p0}, Lxi3$a;-><init>(Ljava/lang/reflect/Type;)V
+
+    return-object v0
+
+    :cond_43
+    instance-of v0, p0, Ljava/lang/reflect/WildcardType;
+
+    if-eqz v0, :cond_57
+
+    check-cast p0, Ljava/lang/reflect/WildcardType;
+
+    new-instance v0, Lxi3$c;
+
+    invoke-interface {p0}, Ljava/lang/reflect/WildcardType;->getUpperBounds()[Ljava/lang/reflect/Type;
+
+    move-result-object v1
+
+    invoke-interface {p0}, Ljava/lang/reflect/WildcardType;->getLowerBounds()[Ljava/lang/reflect/Type;
+
+    move-result-object p0
+
+    invoke-direct {v0, v1, p0}, Lxi3$c;-><init>([Ljava/lang/reflect/Type;[Ljava/lang/reflect/Type;)V
+
+    return-object v0
+
+    :cond_57
+    return-object p0
+.end method
+
+.method public static h(Ljava/lang/reflect/Type;)Ljava/lang/Class;
+    .registers 5
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/reflect/Type;",
+            ")",
+            "Ljava/lang/Class<",
+            "*>;"
+        }
+    .end annotation
+
+    :goto_0
+    instance-of v0, p0, Ljava/lang/Class;
+
+    if-eqz v0, :cond_7
+
+    check-cast p0, Ljava/lang/Class;
+
+    return-object p0
+
+    :cond_7
+    instance-of v0, p0, Ljava/lang/reflect/ParameterizedType;
+
+    if-eqz v0, :cond_19
+
+    check-cast p0, Ljava/lang/reflect/ParameterizedType;
+
+    invoke-interface {p0}, Ljava/lang/reflect/ParameterizedType;->getRawType()Ljava/lang/reflect/Type;
+
+    move-result-object p0
+
+    instance-of v0, p0, Ljava/lang/Class;
+
+    invoke-static {v0}, Lbj3;->b(Z)V
+
+    check-cast p0, Ljava/lang/Class;
+
+    return-object p0
+
+    :cond_19
+    instance-of v0, p0, Ljava/lang/reflect/GenericArrayType;
+
+    const/4 v1, 0x0
+
+    if-eqz v0, :cond_31
+
+    check-cast p0, Ljava/lang/reflect/GenericArrayType;
+
+    invoke-interface {p0}, Ljava/lang/reflect/GenericArrayType;->getGenericComponentType()Ljava/lang/reflect/Type;
+
+    move-result-object p0
+
+    invoke-static {p0}, Lxi3;->h(Ljava/lang/reflect/Type;)Ljava/lang/Class;
+
+    move-result-object p0
+
+    invoke-static {p0, v1}, Ljava/lang/reflect/Array;->newInstance(Ljava/lang/Class;I)Ljava/lang/Object;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object p0
+
+    return-object p0
+
+    :cond_31
+    instance-of v0, p0, Ljava/lang/reflect/TypeVariable;
+
+    if-eqz v0, :cond_38
+
+    const-class p0, Ljava/lang/Object;
+
+    return-object p0
+
+    :cond_38
+    instance-of v0, p0, Ljava/lang/reflect/WildcardType;
+
+    if-eqz v0, :cond_45
+
+    check-cast p0, Ljava/lang/reflect/WildcardType;
+
+    invoke-interface {p0}, Ljava/lang/reflect/WildcardType;->getUpperBounds()[Ljava/lang/reflect/Type;
+
+    move-result-object p0
+
+    aget-object p0, p0, v1
+
+    goto :goto_0
+
+    :cond_45
+    if-nez p0, :cond_4a
+
+    const-string v0, "null"
+
+    goto :goto_52
+
+    :cond_4a
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Class;->getName()Ljava/lang/String;
+
+    move-result-object v0
+
+    :goto_52
+    new-instance v1, Ljava/lang/IllegalArgumentException;
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    const-string v3, "Expected a Class, ParameterizedType, or GenericArrayType, but <"
+
+    invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v2, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string p0, "> is of type "
+
+    invoke-virtual {v2, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-direct {v1, p0}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+
+    throw v1
+.end method
+
+.method public static i(Ljava/lang/reflect/Type;)V
+    .registers 2
+
+    instance-of v0, p0, Ljava/lang/Class;
+
+    if-eqz v0, :cond_f
+
+    check-cast p0, Ljava/lang/Class;
+
+    invoke-virtual {p0}, Ljava/lang/Class;->isPrimitive()Z
+
+    move-result p0
+
+    if-nez p0, :cond_d
+
+    goto :goto_f
+
+    :cond_d
+    const/4 p0, 0x0
+
+    goto :goto_10
+
+    :cond_f
+    :goto_f
+    const/4 p0, 0x1
+
+    :goto_10
+    invoke-static {p0}, Lbj3;->b(Z)V
+
+    return-void
+.end method
+
+.method public static j(Ljava/lang/reflect/Type;Ljava/lang/Class;Ljava/lang/Class;)Ljava/lang/reflect/Type;
+    .registers 4
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/reflect/Type;",
+            "Ljava/lang/Class<",
+            "*>;",
+            "Ljava/lang/Class<",
+            "*>;)",
+            "Ljava/lang/reflect/Type;"
+        }
+    .end annotation
+
+    instance-of v0, p0, Ljava/lang/reflect/WildcardType;
+
+    if-eqz v0, :cond_d
+
+    check-cast p0, Ljava/lang/reflect/WildcardType;
+
+    invoke-interface {p0}, Ljava/lang/reflect/WildcardType;->getUpperBounds()[Ljava/lang/reflect/Type;
+
+    move-result-object p0
+
+    const/4 v0, 0x0
+
+    aget-object p0, p0, v0
+
+    :cond_d
+    invoke-virtual {p2, p1}, Ljava/lang/Class;->isAssignableFrom(Ljava/lang/Class;)Z
+
+    move-result v0
+
+    invoke-static {v0}, Lbj3;->b(Z)V
+
+    invoke-static {p0, p1, p2}, Lxi3;->d(Ljava/lang/reflect/Type;Ljava/lang/Class;Ljava/lang/Class;)Ljava/lang/reflect/Type;
+
+    move-result-object p2
+
+    invoke-static {p0, p1, p2}, Lxi3;->q(Ljava/lang/reflect/Type;Ljava/lang/Class;Ljava/lang/reflect/Type;)Ljava/lang/reflect/Type;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public static k(Ljava/lang/reflect/TypeVariable;)Ljava/lang/Class;
+    .registers 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/reflect/TypeVariable<",
+            "*>;)",
+            "Ljava/lang/Class<",
+            "*>;"
+        }
+    .end annotation
+
+    invoke-interface {p0}, Ljava/lang/reflect/TypeVariable;->getGenericDeclaration()Ljava/lang/reflect/GenericDeclaration;
+
+    move-result-object p0
+
+    instance-of v0, p0, Ljava/lang/Class;
+
+    if-eqz v0, :cond_b
+
+    check-cast p0, Ljava/lang/Class;
+
+    return-object p0
+
+    :cond_b
+    const/4 p0, 0x0
+
+    return-object p0
+.end method
+
+.method public static l(Ljava/lang/Object;Ljava/lang/Object;)Z
+    .registers 2
+
+    if-eq p0, p1, :cond_d
+
+    if-eqz p0, :cond_b
+
+    invoke-virtual {p0, p1}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_b
+
+    goto :goto_d
+
+    :cond_b
+    const/4 p0, 0x0
+
+    return p0
+
+    :cond_d
+    :goto_d
+    const/4 p0, 0x1
+
+    return p0
+.end method
+
+.method public static m(Ljava/lang/Object;)I
+    .registers 1
+
+    if-eqz p0, :cond_7
+
+    invoke-virtual {p0}, Ljava/lang/Object;->hashCode()I
+
+    move-result p0
+
+    return p0
+
+    :cond_7
+    const/4 p0, 0x0
+
+    return p0
+.end method
+
+.method public static n([Ljava/lang/Object;Ljava/lang/Object;)I
+    .registers 5
+
+    array-length v0, p0
+
+    const/4 v1, 0x0
+
+    :goto_2
+    if-ge v1, v0, :cond_10
+
+    aget-object v2, p0, v1
+
+    invoke-virtual {p1, v2}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_d
+
+    return v1
+
+    :cond_d
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_2
+
+    :cond_10
+    new-instance p0, Ljava/util/NoSuchElementException;
+
+    invoke-direct {p0}, Ljava/util/NoSuchElementException;-><init>()V
+
+    throw p0
+.end method
+
+.method public static o(Ljava/lang/reflect/Type;)Ljava/lang/reflect/GenericArrayType;
+    .registers 2
+
+    new-instance v0, Lxi3$a;
+
+    invoke-direct {v0, p0}, Lxi3$a;-><init>(Ljava/lang/reflect/Type;)V
+
+    return-object v0
+.end method
+
+.method public static varargs p(Ljava/lang/reflect/Type;Ljava/lang/reflect/Type;[Ljava/lang/reflect/Type;)Ljava/lang/reflect/ParameterizedType;
+    .registers 4
+
+    new-instance v0, Lxi3$b;
+
+    invoke-direct {v0, p0, p1, p2}, Lxi3$b;-><init>(Ljava/lang/reflect/Type;Ljava/lang/reflect/Type;[Ljava/lang/reflect/Type;)V
+
+    return-object v0
+.end method
+
+.method public static q(Ljava/lang/reflect/Type;Ljava/lang/Class;Ljava/lang/reflect/Type;)Ljava/lang/reflect/Type;
+    .registers 4
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/reflect/Type;",
+            "Ljava/lang/Class<",
+            "*>;",
+            "Ljava/lang/reflect/Type;",
+            ")",
+            "Ljava/lang/reflect/Type;"
+        }
+    .end annotation
+
+    new-instance v0, Ljava/util/HashSet;
+
+    invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
+
+    invoke-static {p0, p1, p2, v0}, Lxi3;->r(Ljava/lang/reflect/Type;Ljava/lang/Class;Ljava/lang/reflect/Type;Ljava/util/Collection;)Ljava/lang/reflect/Type;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public static r(Ljava/lang/reflect/Type;Ljava/lang/Class;Ljava/lang/reflect/Type;Ljava/util/Collection;)Ljava/lang/reflect/Type;
+    .registers 12
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/reflect/Type;",
+            "Ljava/lang/Class<",
+            "*>;",
+            "Ljava/lang/reflect/Type;",
+            "Ljava/util/Collection<",
+            "Ljava/lang/reflect/TypeVariable;",
+            ">;)",
+            "Ljava/lang/reflect/Type;"
+        }
+    .end annotation
+
+    :cond_0
+    instance-of v0, p2, Ljava/lang/reflect/TypeVariable;
+
+    if-eqz v0, :cond_18
+
+    move-object v0, p2
+
+    check-cast v0, Ljava/lang/reflect/TypeVariable;
+
+    invoke-interface {p3, v0}, Ljava/util/Collection;->contains(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_e
+
+    return-object p2
+
+    :cond_e
+    invoke-interface {p3, v0}, Ljava/util/Collection;->add(Ljava/lang/Object;)Z
+
+    invoke-static {p0, p1, v0}, Lxi3;->t(Ljava/lang/reflect/Type;Ljava/lang/Class;Ljava/lang/reflect/TypeVariable;)Ljava/lang/reflect/Type;
+
+    move-result-object p2
+
+    if-ne p2, v0, :cond_0
+
+    return-object p2
+
+    :cond_18
+    instance-of v0, p2, Ljava/lang/Class;
+
+    if-eqz v0, :cond_35
+
+    move-object v0, p2
+
+    check-cast v0, Ljava/lang/Class;
+
+    invoke-virtual {v0}, Ljava/lang/Class;->isArray()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_35
+
+    invoke-virtual {v0}, Ljava/lang/Class;->getComponentType()Ljava/lang/Class;
+
+    move-result-object p2
+
+    invoke-static {p0, p1, p2, p3}, Lxi3;->r(Ljava/lang/reflect/Type;Ljava/lang/Class;Ljava/lang/reflect/Type;Ljava/util/Collection;)Ljava/lang/reflect/Type;
+
+    move-result-object p0
+
+    if-ne p2, p0, :cond_30
+
+    return-object v0
+
+    :cond_30
+    invoke-static {p0}, Lxi3;->o(Ljava/lang/reflect/Type;)Ljava/lang/reflect/GenericArrayType;
+
+    move-result-object p0
+
+    return-object p0
+
+    :cond_35
+    instance-of v0, p2, Ljava/lang/reflect/GenericArrayType;
+
+    if-eqz v0, :cond_4b
+
+    check-cast p2, Ljava/lang/reflect/GenericArrayType;
+
+    invoke-interface {p2}, Ljava/lang/reflect/GenericArrayType;->getGenericComponentType()Ljava/lang/reflect/Type;
+
+    move-result-object v0
+
+    invoke-static {p0, p1, v0, p3}, Lxi3;->r(Ljava/lang/reflect/Type;Ljava/lang/Class;Ljava/lang/reflect/Type;Ljava/util/Collection;)Ljava/lang/reflect/Type;
+
+    move-result-object p0
+
+    if-ne v0, p0, :cond_46
+
+    return-object p2
+
+    :cond_46
+    invoke-static {p0}, Lxi3;->o(Ljava/lang/reflect/Type;)Ljava/lang/reflect/GenericArrayType;
+
+    move-result-object p0
+
+    return-object p0
+
+    :cond_4b
+    instance-of v0, p2, Ljava/lang/reflect/ParameterizedType;
+
+    const/4 v1, 0x1
+
+    const/4 v2, 0x0
+
+    if-eqz v0, :cond_8c
+
+    check-cast p2, Ljava/lang/reflect/ParameterizedType;
+
+    invoke-interface {p2}, Ljava/lang/reflect/ParameterizedType;->getOwnerType()Ljava/lang/reflect/Type;
+
+    move-result-object v0
+
+    invoke-static {p0, p1, v0, p3}, Lxi3;->r(Ljava/lang/reflect/Type;Ljava/lang/Class;Ljava/lang/reflect/Type;Ljava/util/Collection;)Ljava/lang/reflect/Type;
+
+    move-result-object v3
+
+    if-eq v3, v0, :cond_5f
+
+    const/4 v0, 0x1
+
+    goto :goto_60
+
+    :cond_5f
+    const/4 v0, 0x0
+
+    :goto_60
+    invoke-interface {p2}, Ljava/lang/reflect/ParameterizedType;->getActualTypeArguments()[Ljava/lang/reflect/Type;
+
+    move-result-object v4
+
+    array-length v5, v4
+
+    :goto_65
+    if-ge v2, v5, :cond_80
+
+    aget-object v6, v4, v2
+
+    invoke-static {p0, p1, v6, p3}, Lxi3;->r(Ljava/lang/reflect/Type;Ljava/lang/Class;Ljava/lang/reflect/Type;Ljava/util/Collection;)Ljava/lang/reflect/Type;
+
+    move-result-object v6
+
+    aget-object v7, v4, v2
+
+    if-eq v6, v7, :cond_7d
+
+    if-nez v0, :cond_7b
+
+    invoke-virtual {v4}, [Ljava/lang/reflect/Type;->clone()Ljava/lang/Object;
+
+    move-result-object v0
+
+    move-object v4, v0
+
+    check-cast v4, [Ljava/lang/reflect/Type;
+
+    const/4 v0, 0x1
+
+    :cond_7b
+    aput-object v6, v4, v2
+
+    :cond_7d
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_65
+
+    :cond_80
+    if-eqz v0, :cond_8b
+
+    invoke-interface {p2}, Ljava/lang/reflect/ParameterizedType;->getRawType()Ljava/lang/reflect/Type;
+
+    move-result-object p0
+
+    invoke-static {v3, p0, v4}, Lxi3;->p(Ljava/lang/reflect/Type;Ljava/lang/reflect/Type;[Ljava/lang/reflect/Type;)Ljava/lang/reflect/ParameterizedType;
+
+    move-result-object p0
+
+    return-object p0
+
+    :cond_8b
+    return-object p2
+
+    :cond_8c
+    instance-of v0, p2, Ljava/lang/reflect/WildcardType;
+
+    if-eqz v0, :cond_be
+
+    check-cast p2, Ljava/lang/reflect/WildcardType;
+
+    invoke-interface {p2}, Ljava/lang/reflect/WildcardType;->getLowerBounds()[Ljava/lang/reflect/Type;
+
+    move-result-object v0
+
+    invoke-interface {p2}, Ljava/lang/reflect/WildcardType;->getUpperBounds()[Ljava/lang/reflect/Type;
+
+    move-result-object v3
+
+    array-length v4, v0
+
+    if-ne v4, v1, :cond_ac
+
+    aget-object v1, v0, v2
+
+    invoke-static {p0, p1, v1, p3}, Lxi3;->r(Ljava/lang/reflect/Type;Ljava/lang/Class;Ljava/lang/reflect/Type;Ljava/util/Collection;)Ljava/lang/reflect/Type;
+
+    move-result-object p0
+
+    aget-object p1, v0, v2
+
+    if-eq p0, p1, :cond_be
+
+    invoke-static {p0}, Lxi3;->c(Ljava/lang/reflect/Type;)Ljava/lang/reflect/WildcardType;
+
+    move-result-object p0
+
+    return-object p0
+
+    :cond_ac
+    array-length v0, v3
+
+    if-ne v0, v1, :cond_be
+
+    aget-object v0, v3, v2
+
+    :try_start_b1
+    invoke-static {p0, p1, v0, p3}, Lxi3;->r(Ljava/lang/reflect/Type;Ljava/lang/Class;Ljava/lang/reflect/Type;Ljava/util/Collection;)Ljava/lang/reflect/Type;
+
+    move-result-object p0
+    :try_end_b5
+    .catchall {:try_start_b1 .. :try_end_b5} :catchall_bf
+
+    aget-object p1, v3, v2
+
+    if-eq p0, p1, :cond_be
+
+    invoke-static {p0}, Lxi3;->v(Ljava/lang/reflect/Type;)Ljava/lang/reflect/WildcardType;
+
+    move-result-object p0
+
+    return-object p0
+
+    :cond_be
+    return-object p2
+
+    :catchall_bf
+    move-exception p0
+
+    throw p0
+.end method
+
+.method public static s(Ljava/lang/reflect/Type;Ljava/lang/reflect/Type;)Z
+    .registers 6
+
+    :goto_0
+    const/4 v0, 0x1
+
+    if-ne p0, p1, :cond_4
+
+    return v0
+
+    :cond_4
+    instance-of v1, p0, Ljava/lang/Class;
+
+    if-eqz v1, :cond_d
+
+    invoke-virtual {p0, p1}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    return p0
+
+    :cond_d
+    instance-of v1, p0, Ljava/lang/reflect/ParameterizedType;
+
+    const/4 v2, 0x0
+
+    if-eqz v1, :cond_47
+
+    instance-of v1, p1, Ljava/lang/reflect/ParameterizedType;
+
+    if-nez v1, :cond_17
+
+    return v2
+
+    :cond_17
+    check-cast p0, Ljava/lang/reflect/ParameterizedType;
+
+    check-cast p1, Ljava/lang/reflect/ParameterizedType;
+
+    invoke-interface {p0}, Ljava/lang/reflect/ParameterizedType;->getOwnerType()Ljava/lang/reflect/Type;
+
+    move-result-object v1
+
+    invoke-interface {p1}, Ljava/lang/reflect/ParameterizedType;->getOwnerType()Ljava/lang/reflect/Type;
+
+    move-result-object v3
+
+    invoke-static {v1, v3}, Lxi3;->l(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_46
+
+    invoke-interface {p0}, Ljava/lang/reflect/ParameterizedType;->getRawType()Ljava/lang/reflect/Type;
+
+    move-result-object v1
+
+    invoke-interface {p1}, Ljava/lang/reflect/ParameterizedType;->getRawType()Ljava/lang/reflect/Type;
+
+    move-result-object v3
+
+    invoke-virtual {v1, v3}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_46
+
+    invoke-interface {p0}, Ljava/lang/reflect/ParameterizedType;->getActualTypeArguments()[Ljava/lang/reflect/Type;
+
+    move-result-object p0
+
+    invoke-interface {p1}, Ljava/lang/reflect/ParameterizedType;->getActualTypeArguments()[Ljava/lang/reflect/Type;
+
+    move-result-object p1
+
+    invoke-static {p0, p1}, Ljava/util/Arrays;->equals([Ljava/lang/Object;[Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_46
+
+    return v0
+
+    :cond_46
+    return v2
+
+    :cond_47
+    instance-of v1, p0, Ljava/lang/reflect/GenericArrayType;
+
+    if-eqz v1, :cond_5d
+
+    instance-of v0, p1, Ljava/lang/reflect/GenericArrayType;
+
+    if-nez v0, :cond_50
+
+    return v2
+
+    :cond_50
+    check-cast p0, Ljava/lang/reflect/GenericArrayType;
+
+    check-cast p1, Ljava/lang/reflect/GenericArrayType;
+
+    invoke-interface {p0}, Ljava/lang/reflect/GenericArrayType;->getGenericComponentType()Ljava/lang/reflect/Type;
+
+    move-result-object p0
+
+    invoke-interface {p1}, Ljava/lang/reflect/GenericArrayType;->getGenericComponentType()Ljava/lang/reflect/Type;
+
+    move-result-object p1
+
+    goto :goto_0
+
+    :cond_5d
+    instance-of v1, p0, Ljava/lang/reflect/WildcardType;
+
+    if-eqz v1, :cond_88
+
+    instance-of v1, p1, Ljava/lang/reflect/WildcardType;
+
+    if-nez v1, :cond_66
+
+    return v2
+
+    :cond_66
+    check-cast p0, Ljava/lang/reflect/WildcardType;
+
+    check-cast p1, Ljava/lang/reflect/WildcardType;
+
+    invoke-interface {p0}, Ljava/lang/reflect/WildcardType;->getUpperBounds()[Ljava/lang/reflect/Type;
+
+    move-result-object v1
+
+    invoke-interface {p1}, Ljava/lang/reflect/WildcardType;->getUpperBounds()[Ljava/lang/reflect/Type;
+
+    move-result-object v3
+
+    invoke-static {v1, v3}, Ljava/util/Arrays;->equals([Ljava/lang/Object;[Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_87
+
+    invoke-interface {p0}, Ljava/lang/reflect/WildcardType;->getLowerBounds()[Ljava/lang/reflect/Type;
+
+    move-result-object p0
+
+    invoke-interface {p1}, Ljava/lang/reflect/WildcardType;->getLowerBounds()[Ljava/lang/reflect/Type;
+
+    move-result-object p1
+
+    invoke-static {p0, p1}, Ljava/util/Arrays;->equals([Ljava/lang/Object;[Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_87
+
+    return v0
+
+    :cond_87
+    return v2
+
+    :cond_88
+    instance-of v1, p0, Ljava/lang/reflect/TypeVariable;
+
+    if-eqz v1, :cond_ae
+
+    instance-of v1, p1, Ljava/lang/reflect/TypeVariable;
+
+    if-nez v1, :cond_91
+
+    return v2
+
+    :cond_91
+    check-cast p0, Ljava/lang/reflect/TypeVariable;
+
+    check-cast p1, Ljava/lang/reflect/TypeVariable;
+
+    invoke-interface {p0}, Ljava/lang/reflect/TypeVariable;->getGenericDeclaration()Ljava/lang/reflect/GenericDeclaration;
+
+    move-result-object v1
+
+    invoke-interface {p1}, Ljava/lang/reflect/TypeVariable;->getGenericDeclaration()Ljava/lang/reflect/GenericDeclaration;
+
+    move-result-object v3
+
+    if-ne v1, v3, :cond_ae
+
+    invoke-interface {p0}, Ljava/lang/reflect/TypeVariable;->getName()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-interface {p1}, Ljava/lang/reflect/TypeVariable;->getName()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {p0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_ae
+
+    return v0
+
+    :cond_ae
+    return v2
+.end method
+
+.method public static t(Ljava/lang/reflect/Type;Ljava/lang/Class;Ljava/lang/reflect/TypeVariable;)Ljava/lang/reflect/Type;
+    .registers 4
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/reflect/Type;",
+            "Ljava/lang/Class<",
+            "*>;",
+            "Ljava/lang/reflect/TypeVariable<",
+            "*>;)",
+            "Ljava/lang/reflect/Type;"
+        }
+    .end annotation
+
+    invoke-static {p2}, Lxi3;->k(Ljava/lang/reflect/TypeVariable;)Ljava/lang/Class;
+
+    move-result-object v0
+
+    if-nez v0, :cond_7
+
+    return-object p2
+
+    :cond_7
+    invoke-static {p0, p1, v0}, Lxi3;->d(Ljava/lang/reflect/Type;Ljava/lang/Class;Ljava/lang/Class;)Ljava/lang/reflect/Type;
+
+    move-result-object p0
+
+    instance-of p1, p0, Ljava/lang/reflect/ParameterizedType;
+
+    if-eqz p1, :cond_20
+
+    invoke-virtual {v0}, Ljava/lang/Class;->getTypeParameters()[Ljava/lang/reflect/TypeVariable;
+
+    move-result-object p1
+
+    invoke-static {p1, p2}, Lxi3;->n([Ljava/lang/Object;Ljava/lang/Object;)I
+
+    move-result p1
+
+    check-cast p0, Ljava/lang/reflect/ParameterizedType;
+
+    invoke-interface {p0}, Ljava/lang/reflect/ParameterizedType;->getActualTypeArguments()[Ljava/lang/reflect/Type;
+
+    move-result-object p0
+
+    aget-object p0, p0, p1
+
+    return-object p0
+
+    :cond_20
+    return-object p2
+.end method
+
+.method public static u(Ljava/lang/reflect/Type;)Ljava/lang/reflect/Type;
+    .registers 2
+
+    instance-of v0, p0, Ljava/lang/reflect/GenericArrayType;
+
+    if-eqz v0, :cond_b
+
+    check-cast p0, Ljava/lang/reflect/GenericArrayType;
+
+    invoke-interface {p0}, Ljava/lang/reflect/GenericArrayType;->getGenericComponentType()Ljava/lang/reflect/Type;
+
+    move-result-object p0
+
+    return-object p0
+
+    :cond_b
+    check-cast p0, Ljava/lang/Class;
+
+    invoke-virtual {p0}, Ljava/lang/Class;->getComponentType()Ljava/lang/Class;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public static v(Ljava/lang/reflect/Type;)Ljava/lang/reflect/WildcardType;
+    .registers 3
+
+    instance-of v0, p0, Ljava/lang/reflect/WildcardType;
+
+    if-eqz v0, :cond_b
+
+    check-cast p0, Ljava/lang/reflect/WildcardType;
+
+    invoke-interface {p0}, Ljava/lang/reflect/WildcardType;->getUpperBounds()[Ljava/lang/reflect/Type;
+
+    move-result-object p0
+
+    goto :goto_12
+
+    :cond_b
+    const/4 v0, 0x1
+
+    new-array v0, v0, [Ljava/lang/reflect/Type;
+
+    const/4 v1, 0x0
+
+    aput-object p0, v0, v1
+
+    move-object p0, v0
+
+    :goto_12
+    new-instance v0, Lxi3$c;
+
+    sget-object v1, Lxi3;->a:[Ljava/lang/reflect/Type;
+
+    invoke-direct {v0, p0, v1}, Lxi3$c;-><init>([Ljava/lang/reflect/Type;[Ljava/lang/reflect/Type;)V
+
+    return-object v0
+.end method

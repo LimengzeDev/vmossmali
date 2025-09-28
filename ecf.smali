@@ -1,0 +1,44 @@
+.class public Lecf;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Ljava/lang/Runnable;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lx58;->h()V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1
+    name = null
+.end annotation
+
+
+# instance fields
+.field public final synthetic a:Lx58;
+
+
+# direct methods
+.method public constructor <init>(Lx58;)V
+    .registers 2
+
+    iput-object p1, p0, Lecf;->a:Lx58;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public run()V
+    .registers 2
+
+    iget-object v0, p0, Lecf;->a:Lx58;
+
+    invoke-virtual {v0}, Lx58;->h()V
+
+    return-void
+.end method

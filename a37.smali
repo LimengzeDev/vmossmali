@@ -1,0 +1,78 @@
+.class public La37;
+.super Ljava/io/FilterInputStream;
+
+
+# instance fields
+.field public a:Ln27;
+
+
+# direct methods
+.method public constructor <init>(Ljava/io/InputStream;Ln27;)V
+    .registers 3
+
+    invoke-direct {p0, p1}, Ljava/io/FilterInputStream;-><init>(Ljava/io/InputStream;)V
+
+    iput-object p2, p0, La37;->a:Ln27;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public b()Ln27;
+    .registers 2
+
+    iget-object v0, p0, La37;->a:Ln27;
+
+    return-object v0
+.end method
+
+.method public read()I
+    .registers 4
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/io/IOException;
+        }
+    .end annotation
+
+    iget-object v0, p0, Ljava/io/FilterInputStream;->in:Ljava/io/InputStream;
+
+    invoke-virtual {v0}, Ljava/io/InputStream;->read()I
+
+    move-result v0
+
+    if-ltz v0, :cond_e
+
+    iget-object v1, p0, La37;->a:Ln27;
+
+    int-to-byte v2, v0
+
+    invoke-interface {v1, v2}, Ln27;->update(B)V
+
+    :cond_e
+    return v0
+.end method
+
+.method public read([BII)I
+    .registers 5
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/io/IOException;
+        }
+    .end annotation
+
+    iget-object v0, p0, Ljava/io/FilterInputStream;->in:Ljava/io/InputStream;
+
+    invoke-virtual {v0, p1, p2, p3}, Ljava/io/InputStream;->read([BII)I
+
+    move-result p3
+
+    if-lez p3, :cond_d
+
+    iget-object v0, p0, La37;->a:Ln27;
+
+    invoke-interface {v0, p1, p2, p3}, Ln27;->update([BII)V
+
+    :cond_d
+    return p3
+.end method

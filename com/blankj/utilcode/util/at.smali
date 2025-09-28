@@ -1,0 +1,46 @@
+.class public Lcom/blankj/utilcode/util/at;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Ljava/lang/Thread$UncaughtExceptionHandler;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/blankj/utilcode/util/al$f;->newThread(Ljava/lang/Runnable;)Ljava/lang/Thread;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1
+    name = null
+.end annotation
+
+
+# instance fields
+.field public final synthetic a:Lcom/blankj/utilcode/util/al$f;
+
+
+# direct methods
+.method public constructor <init>(Lcom/blankj/utilcode/util/al$f;)V
+    .registers 2
+
+    .line 1
+    iput-object p1, p0, Lcom/blankj/utilcode/util/at;->a:Lcom/blankj/utilcode/util/al$f;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public uncaughtException(Ljava/lang/Thread;Ljava/lang/Throwable;)V
+    .registers 3
+
+    .line 1
+    sget-object p1, Ljava/lang/System;->out:Ljava/io/PrintStream;
+
+    invoke-virtual {p1, p2}, Ljava/io/PrintStream;->println(Ljava/lang/Object;)V
+
+    return-void
+.end method

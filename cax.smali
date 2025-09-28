@@ -1,0 +1,93 @@
+.class public Lcax;
+.super Ljava/lang/Thread;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lju9;->d(Ljava/lang/StringBuilder;Ljava/io/InputStream;)Ljava/lang/Thread;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1
+    name = null
+.end annotation
+
+
+# instance fields
+.field public final synthetic a:Ljava/lang/StringBuilder;
+
+.field public final synthetic b:Ljava/io/InputStream;
+
+
+# direct methods
+.method public constructor <init>(Ljava/io/InputStream;Ljava/lang/StringBuilder;)V
+    .registers 3
+
+    .line 1
+    iput-object p1, p0, Lcax;->b:Ljava/io/InputStream;
+
+    iput-object p2, p0, Lcax;->a:Ljava/lang/StringBuilder;
+
+    invoke-direct {p0}, Ljava/lang/Thread;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public run()V
+    .registers 6
+
+    .line 1
+    invoke-super {p0}, Ljava/lang/Thread;->run()V
+
+    const/16 v0, 0x400
+
+    :try_start_5
+    new-array v0, v0, [C
+
+    .line 2
+    new-instance v1, Ljava/io/BufferedReader;
+
+    new-instance v2, Ljava/io/InputStreamReader;
+
+    iget-object v3, p0, Lcax;->b:Ljava/io/InputStream;
+
+    invoke-direct {v2, v3}, Ljava/io/InputStreamReader;-><init>(Ljava/io/InputStream;)V
+
+    invoke-direct {v1, v2}, Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;)V
+
+    .line 3
+    :goto_13
+    invoke-virtual {v1, v0}, Ljava/io/BufferedReader;->read([C)I
+
+    move-result v2
+
+    if-lez v2, :cond_20
+
+    .line 4
+    iget-object v3, p0, Lcax;->a:Ljava/lang/StringBuilder;
+
+    const/4 v4, 0x0
+
+    invoke-virtual {v3, v0, v4, v2}, Ljava/lang/StringBuilder;->append([CII)Ljava/lang/StringBuilder;
+
+    goto :goto_13
+
+    .line 5
+    :cond_20
+    invoke-virtual {v1}, Ljava/io/BufferedReader;->close()V
+    :try_end_23
+    .catch Ljava/lang/Exception; {:try_start_5 .. :try_end_23} :catch_24
+
+    goto :goto_28
+
+    :catch_24
+    move-exception v0
+
+    .line 6
+    invoke-virtual {v0}, Ljava/lang/Exception;->getMessage()Ljava/lang/String;
+
+    :goto_28
+    return-void
+.end method

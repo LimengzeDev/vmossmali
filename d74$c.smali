@@ -1,0 +1,21 @@
+.class public interface abstract Ld74$c;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Ld74;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x609
+    name = "c"
+.end annotation
+
+
+# virtual methods
+.method public abstract b()I
+.end method
+
+.method public abstract c()I
+.end method

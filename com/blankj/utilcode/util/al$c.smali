@@ -1,0 +1,184 @@
+.class public Lcom/blankj/utilcode/util/al$c;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/blankj/utilcode/util/al;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x9
+    name = "c"
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "<T:",
+        "Ljava/lang/Object;",
+        ">",
+        "Ljava/lang/Object;"
+    }
+.end annotation
+
+
+# instance fields
+.field public a:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+.field public b:Ljava/lang/Object;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "TT;"
+        }
+    .end annotation
+.end field
+
+.field public c:Ljava/util/concurrent/CountDownLatch;
+
+
+# direct methods
+.method public constructor <init>()V
+    .registers 3
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 2
+    new-instance v0, Ljava/util/concurrent/CountDownLatch;
+
+    const/4 v1, 0x1
+
+    invoke-direct {v0, v1}, Ljava/util/concurrent/CountDownLatch;-><init>(I)V
+
+    iput-object v0, p0, Lcom/blankj/utilcode/util/al$c;->c:Ljava/util/concurrent/CountDownLatch;
+
+    .line 3
+    new-instance v0, Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    invoke-direct {v0}, Ljava/util/concurrent/atomic/AtomicBoolean;-><init>()V
+
+    iput-object v0, p0, Lcom/blankj/utilcode/util/al$c;->a:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public d(JLjava/util/concurrent/TimeUnit;Ljava/lang/Object;)Ljava/lang/Object;
+    .registers 6
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(J",
+            "Ljava/util/concurrent/TimeUnit;",
+            "TT;)TT;"
+        }
+    .end annotation
+
+    .line 1
+    iget-object v0, p0, Lcom/blankj/utilcode/util/al$c;->a:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+
+    move-result v0
+
+    if-nez v0, :cond_13
+
+    .line 2
+    :try_start_8
+    iget-object v0, p0, Lcom/blankj/utilcode/util/al$c;->c:Ljava/util/concurrent/CountDownLatch;
+
+    invoke-virtual {v0, p1, p2, p3}, Ljava/util/concurrent/CountDownLatch;->await(JLjava/util/concurrent/TimeUnit;)Z
+    :try_end_d
+    .catch Ljava/lang/InterruptedException; {:try_start_8 .. :try_end_d} :catch_e
+
+    goto :goto_13
+
+    :catch_e
+    move-exception p1
+
+    .line 3
+    invoke-virtual {p1}, Ljava/lang/InterruptedException;->printStackTrace()V
+
+    return-object p4
+
+    .line 4
+    :cond_13
+    :goto_13
+    iget-object p1, p0, Lcom/blankj/utilcode/util/al$c;->b:Ljava/lang/Object;
+
+    return-object p1
+.end method
+
+.method public e(Ljava/lang/Object;)V
+    .registers 5
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(TT;)V"
+        }
+    .end annotation
+
+    .line 1
+    iget-object v0, p0, Lcom/blankj/utilcode/util/al$c;->a:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    const/4 v1, 0x0
+
+    const/4 v2, 0x1
+
+    invoke-virtual {v0, v1, v2}, Ljava/util/concurrent/atomic/AtomicBoolean;->compareAndSet(ZZ)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_11
+
+    .line 2
+    iput-object p1, p0, Lcom/blankj/utilcode/util/al$c;->b:Ljava/lang/Object;
+
+    .line 3
+    iget-object p1, p0, Lcom/blankj/utilcode/util/al$c;->c:Ljava/util/concurrent/CountDownLatch;
+
+    invoke-virtual {p1}, Ljava/util/concurrent/CountDownLatch;->countDown()V
+
+    :cond_11
+    return-void
+.end method
+
+.method public f()Ljava/lang/Object;
+    .registers 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()TT;"
+        }
+    .end annotation
+
+    .line 1
+    iget-object v0, p0, Lcom/blankj/utilcode/util/al$c;->a:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+
+    move-result v0
+
+    if-nez v0, :cond_12
+
+    .line 2
+    :try_start_8
+    iget-object v0, p0, Lcom/blankj/utilcode/util/al$c;->c:Ljava/util/concurrent/CountDownLatch;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/CountDownLatch;->await()V
+    :try_end_d
+    .catch Ljava/lang/InterruptedException; {:try_start_8 .. :try_end_d} :catch_e
+
+    goto :goto_12
+
+    :catch_e
+    move-exception v0
+
+    .line 3
+    invoke-virtual {v0}, Ljava/lang/InterruptedException;->printStackTrace()V
+
+    .line 4
+    :cond_12
+    :goto_12
+    iget-object v0, p0, Lcom/blankj/utilcode/util/al$c;->b:Ljava/lang/Object;
+
+    return-object v0
+.end method

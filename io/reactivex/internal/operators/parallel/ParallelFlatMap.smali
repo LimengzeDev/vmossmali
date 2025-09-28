@@ -1,0 +1,157 @@
+.class public final Lio/reactivex/internal/operators/parallel/ParallelFlatMap;
+.super Lio/reactivex/parallel/ParallelFlowable;
+
+
+# annotations
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "<T:",
+        "Ljava/lang/Object;",
+        "R:",
+        "Ljava/lang/Object;",
+        ">",
+        "Lio/reactivex/parallel/ParallelFlowable<",
+        "TR;>;"
+    }
+.end annotation
+
+
+# instance fields
+.field public final delayError:Z
+
+.field public final mapper:Lio/reactivex/functions/Function;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Lio/reactivex/functions/Function<",
+            "-TT;+",
+            "Lfp5<",
+            "+TR;>;>;"
+        }
+    .end annotation
+.end field
+
+.field public final maxConcurrency:I
+
+.field public final prefetch:I
+
+.field public final source:Lio/reactivex/parallel/ParallelFlowable;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Lio/reactivex/parallel/ParallelFlowable<",
+            "TT;>;"
+        }
+    .end annotation
+.end field
+
+
+# direct methods
+.method public constructor <init>(Lio/reactivex/parallel/ParallelFlowable;Lio/reactivex/functions/Function;ZII)V
+    .registers 6
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lio/reactivex/parallel/ParallelFlowable<",
+            "TT;>;",
+            "Lio/reactivex/functions/Function<",
+            "-TT;+",
+            "Lfp5<",
+            "+TR;>;>;ZII)V"
+        }
+    .end annotation
+
+    .line 1
+    invoke-direct {p0}, Lio/reactivex/parallel/ParallelFlowable;-><init>()V
+
+    .line 2
+    iput-object p1, p0, Lio/reactivex/internal/operators/parallel/ParallelFlatMap;->source:Lio/reactivex/parallel/ParallelFlowable;
+
+    .line 3
+    iput-object p2, p0, Lio/reactivex/internal/operators/parallel/ParallelFlatMap;->mapper:Lio/reactivex/functions/Function;
+
+    .line 4
+    iput-boolean p3, p0, Lio/reactivex/internal/operators/parallel/ParallelFlatMap;->delayError:Z
+
+    .line 5
+    iput p4, p0, Lio/reactivex/internal/operators/parallel/ParallelFlatMap;->maxConcurrency:I
+
+    .line 6
+    iput p5, p0, Lio/reactivex/internal/operators/parallel/ParallelFlatMap;->prefetch:I
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public parallelism()I
+    .registers 2
+
+    .line 1
+    iget-object v0, p0, Lio/reactivex/internal/operators/parallel/ParallelFlatMap;->source:Lio/reactivex/parallel/ParallelFlowable;
+
+    invoke-virtual {v0}, Lio/reactivex/parallel/ParallelFlowable;->parallelism()I
+
+    move-result v0
+
+    return v0
+.end method
+
+.method public subscribe([Loj7;)V
+    .registers 10
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "([",
+            "Loj7<",
+            "-TR;>;)V"
+        }
+    .end annotation
+
+    .line 1
+    invoke-virtual {p0, p1}, Lio/reactivex/parallel/ParallelFlowable;->validate([Loj7;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_7
+
+    return-void
+
+    .line 2
+    :cond_7
+    array-length v0, p1
+
+    .line 3
+    new-array v1, v0, [Loj7;
+
+    const/4 v2, 0x0
+
+    :goto_b
+    if-ge v2, v0, :cond_20
+
+    .line 4
+    aget-object v3, p1, v2
+
+    iget-object v4, p0, Lio/reactivex/internal/operators/parallel/ParallelFlatMap;->mapper:Lio/reactivex/functions/Function;
+
+    iget-boolean v5, p0, Lio/reactivex/internal/operators/parallel/ParallelFlatMap;->delayError:Z
+
+    iget v6, p0, Lio/reactivex/internal/operators/parallel/ParallelFlatMap;->maxConcurrency:I
+
+    iget v7, p0, Lio/reactivex/internal/operators/parallel/ParallelFlatMap;->prefetch:I
+
+    invoke-static {v3, v4, v5, v6, v7}, Lio/reactivex/internal/operators/flowable/FlowableFlatMap;->subscribe(Loj7;Lio/reactivex/functions/Function;ZII)Lio/reactivex/FlowableSubscriber;
+
+    move-result-object v3
+
+    aput-object v3, v1, v2
+
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_b
+
+    .line 5
+    :cond_20
+    iget-object p1, p0, Lio/reactivex/internal/operators/parallel/ParallelFlatMap;->source:Lio/reactivex/parallel/ParallelFlowable;
+
+    invoke-virtual {p1, v1}, Lio/reactivex/parallel/ParallelFlowable;->subscribe([Loj7;)V
+
+    return-void
+.end method
